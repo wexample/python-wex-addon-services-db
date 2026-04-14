@@ -1,0 +1,5 @@
+services:
+  sqlserver:
+    extends:
+      file: ${SERVICE_SQLSERVER_COMPOSE}
+      service: sqlserver

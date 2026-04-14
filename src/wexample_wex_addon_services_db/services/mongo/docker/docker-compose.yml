@@ -1,0 +1,10 @@
+services:
+  mongo:
+    container_name: ${APP_PROJECT_NAME}_mongo
+    image: mongo:7.0.2
+    command: mongod --oplogSize 128 --replSet rs0 --storageEngine=wiredTiger --bind_ip_all --port 27017
+    volumes:
+      - ${APP_SETUP_PATH}mongo/data:/data/db
+      - ${APP_SETUP_PATH}mongo/dumps:/var/www/dumps
+    networks:
+      - wex_net

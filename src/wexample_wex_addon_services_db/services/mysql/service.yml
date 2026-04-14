@@ -1,0 +1,9 @@
+name: mysql
+tags:
+  - db
+dependencies:
+  - phpmyadmin
+db:
+  dump_extension: sql
+docker:
+  compose: docker/docker-compose.yml

@@ -1,0 +1,7 @@
+name: mongo
+tags:
+  - db
+db:
+  dump_extension: bson
+docker:
+  compose: docker/docker-compose.yml

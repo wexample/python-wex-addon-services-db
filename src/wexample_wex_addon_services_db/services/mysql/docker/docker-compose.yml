@@ -1,0 +1,15 @@
+services:
+  mysql:
+    container_name: ${APP_PROJECT_NAME}_mysql
+    image: mysql:8.1
+    environment:
+      - MYSQL_DATABASE=${SERVICE_MYSQL_NAME}
+      - MYSQL_PASSWORD=${SERVICE_MYSQL_PASSWORD}
+      - MYSQL_ROOT_PASSWORD=${SERVICE_MYSQL_PASSWORD}
+      - MYSQL_TCP_PORT=${SERVICE_MYSQL_PORT}
+    volumes:
+      - ${APP_SETUP_PATH}mysql/data:/var/lib/mysql
+      - ${APP_SETUP_PATH}mysql/dumps:/var/www/dumps
+      - ${APP_SETUP_PATH}tmp/mysql.cnf:/tmp/mysql.cnf
+    networks:
+      - wex_net

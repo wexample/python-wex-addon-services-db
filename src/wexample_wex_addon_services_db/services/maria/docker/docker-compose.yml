@@ -1,0 +1,18 @@
+services:
+  maria:
+    container_name: ${APP_PROJECT_NAME}_maria
+    image: mariadb:10.9
+    environment:
+      - MYSQL_ROOT_HOST=%
+      - MYSQL_PASSWORD=${SERVICE_MARIA_PASSWORD}
+      - MYSQL_DATABASE=${SERVICE_MARIA_NAME}
+      - MYSQL_ROOT_PASSWORD=${SERVICE_MARIA_PASSWORD}
+      - MYSQL_USER=${SERVICE_MARIA_USER}
+    volumes:
+      - ${APP_SETUP_PATH}maria/data:/var/lib/mysql
+      - ${APP_SETUP_PATH}maria/dumps:/var/www/dumps
+      - ${APP_SETUP_PATH}tmp/mysql.cnf:/tmp/mysql.cnf
+    ports:
+      - ${SERVICE_MARIA_PORT}:3306
+    networks:
+      - wex_net

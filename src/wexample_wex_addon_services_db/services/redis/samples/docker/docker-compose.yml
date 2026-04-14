@@ -1,0 +1,5 @@
+services:
+  redis:
+    extends:
+      file: ${SERVICE_REDIS_COMPOSE}
+      service: redis

@@ -1,0 +1,14 @@
+services:
+  sqlserver:
+    container_name: ${APP_PROJECT_NAME}_sqlserver
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - MSSQL_SA_PASSWORD=${SERVICE_SQLSERVER_PASSWORD}
+      - ACCEPT_EULA=Y
+    volumes:
+      - ${APP_SETUP_PATH}sqlserver/data:/var/opt/sqlserver/data
+      - ${APP_SETUP_PATH}sqlserver/dumps:/var/opt/mssql/dumps
+      - ${APP_SETUP_PATH}sqlserver/log:/var/opt/sqlserver/log
+      - ${APP_SETUP_PATH}sqlserver/mssql:/var/opt/mssql
+    networks:
+      - wex_net

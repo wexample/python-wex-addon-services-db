@@ -1,0 +1,5 @@
+name: neo4j
+tags:
+  - db
+docker:
+  compose: docker/docker-compose.yml

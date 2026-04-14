@@ -1,0 +1,5 @@
+services:
+  maria:
+    extends:
+      file: ${SERVICE_MARIA_COMPOSE}
+      service: maria

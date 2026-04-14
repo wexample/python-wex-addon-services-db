@@ -1,0 +1,7 @@
+name: sqlserver
+tags:
+  - db
+db:
+  dump_extension: bak
+docker:
+  compose: docker/docker-compose.yml

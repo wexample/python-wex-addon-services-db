@@ -1,0 +1,14 @@
+services:
+  postgres:
+    container_name: ${APP_PROJECT_NAME}_postgres
+    image: postgres:16.2-alpine
+    environment:
+      - POSTGRES_DB=${SERVICE_POSTGRES_NAME}
+      - POSTGRES_USER=${SERVICE_POSTGRES_USER}
+      - POSTGRES_PASSWORD=${SERVICE_POSTGRES_PASSWORD}
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - ${APP_SETUP_PATH}postgres/data:/var/lib/postgresql/data
+      - ${APP_SETUP_PATH}postgres/dumps:/var/www/dumps
+    networks:
+      - wex_net

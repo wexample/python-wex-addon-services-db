@@ -1,0 +1,6 @@
+name: elasticsearch
+tags:
+  - db
+  - search
+docker:
+  compose: docker/docker-compose.yml

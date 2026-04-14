@@ -1,0 +1,15 @@
+services:
+  redis:
+    container_name: ${APP_PROJECT_NAME}_redis
+    image: redis:7.2.4-alpine
+    command: redis-server --save 60 1 --loglevel warning --requirepass ${SERVICE_REDIS_PASSWORD}
+    ports:
+      - "6379:6379"
+    environment:
+      - REDIS_PASSWORD=${SERVICE_REDIS_PASSWORD}
+      - REDIS_PORT=${SERVICE_REDIS_PORT}
+    volumes:
+      - ${APP_SETUP_PATH}redis/data:/data
+      - ${APP_SETUP_PATH}redis/dumps:/var/www/dumps
+    networks:
+      - wex_net

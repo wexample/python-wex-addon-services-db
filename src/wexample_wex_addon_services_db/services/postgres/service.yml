@@ -1,0 +1,7 @@
+name: postgres
+tags:
+  - db
+db:
+  dump_extension: sql
+docker:
+  compose: docker/docker-compose.yml
