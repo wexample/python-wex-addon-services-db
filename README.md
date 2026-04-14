@@ -1,6 +1,6 @@
 # wex_addon_services_db
 
-Version: 0.0.2
+Version: 0.0.3
 
 Database services (mysql, postgres...) for wex
 
