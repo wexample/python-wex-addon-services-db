@@ -10,8 +10,8 @@ authors = [{name = "weeger", email = "contact@wexample.com"}]
 requires-python = ">=3.10"
 classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Operating System :: OS Independent"]
 dependencies = [
-    "wexample-wex-addon-app>=1.0.0",
-    "wexample-wex-core>=7.2.0",
+    "wexample-wex-addon-app>=1.2.0",
+    "wexample-wex-core>=7.3.0",
 ]
 
 [project.readme]
