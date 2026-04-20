@@ -11,7 +11,9 @@ if TYPE_CHECKING:
     from wexample_wex_core.context.execution_context import ExecutionContext
 
 
-def check_mysql_ready(context: ExecutionContext, service: AppService) -> BooleanResponse:
+def check_mysql_ready(
+    context: ExecutionContext, service: AppService
+) -> BooleanResponse:
     import subprocess
 
     from wexample_app.response.boolean_response import BooleanResponse
