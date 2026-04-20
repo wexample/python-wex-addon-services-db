@@ -11,11 +11,7 @@ if TYPE_CHECKING:
     from wexample_wex_core.context.execution_context import ExecutionContext
 
 
-@command(type=COMMAND_TYPE_SERVICE, description="Check if mysql service is ready")
-def mysql__service__ready(
-    context: ExecutionContext,
-    service: AppService,
-) -> BooleanResponse:
+def check_mysql_ready(context: ExecutionContext, service: AppService) -> BooleanResponse:
     import subprocess
 
     from wexample_app.response.boolean_response import BooleanResponse
@@ -44,3 +40,11 @@ def mysql__service__ready(
     result = subprocess.run(cmd, capture_output=True)
 
     return BooleanResponse(kernel=context.kernel, content=result.returncode == 0)
+
+
+@command(type=COMMAND_TYPE_SERVICE, description="Check if mysql service is ready")
+def mysql__service__ready(
+    context: ExecutionContext,
+    service: AppService,
+) -> BooleanResponse:
+    return check_mysql_ready(context=context, service=service)
