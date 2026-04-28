@@ -2,3 +2,16 @@ name: maria
 extends: mysql
 docker:
   compose: docker/docker-compose.yml
+vars:
+  SERVICE_MARIA_NAME:
+    required: true
+    description: "MariaDB database name"
+  SERVICE_MARIA_USER:
+    required: true
+    description: "MariaDB username"
+  SERVICE_MARIA_PASSWORD:
+    required: true
+    description: "MariaDB password"
+  SERVICE_MARIA_PORT:
+    default: "3306"
+    description: "MariaDB port"

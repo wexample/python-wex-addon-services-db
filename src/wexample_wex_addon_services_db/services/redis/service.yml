@@ -3,3 +3,10 @@ tags:
   - db
 docker:
   compose: docker/docker-compose.yml
+vars:
+  SERVICE_REDIS_PASSWORD:
+    required: true
+    description: "Redis password"
+  SERVICE_REDIS_PORT:
+    default: "6379"
+    description: "Redis port"

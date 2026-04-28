@@ -5,3 +5,13 @@ db:
   dump_extension: sql
 docker:
   compose: docker/docker-compose.yml
+vars:
+  SERVICE_POSTGRES_NAME:
+    required: true
+    description: "PostgreSQL database name"
+  SERVICE_POSTGRES_USER:
+    required: true
+    description: "PostgreSQL username"
+  SERVICE_POSTGRES_PASSWORD:
+    required: true
+    description: "PostgreSQL password"

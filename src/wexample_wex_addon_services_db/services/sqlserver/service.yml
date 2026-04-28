@@ -5,3 +5,7 @@ db:
   dump_extension: bak
 docker:
   compose: docker/docker-compose.yml
+vars:
+  SERVICE_SQLSERVER_PASSWORD:
+    required: true
+    description: "SQL Server SA password (min 8 chars, mixed case, digit, special char)"
