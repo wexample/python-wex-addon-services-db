@@ -1,6 +1,6 @@
 # wex_addon_services_db
 
-Version: 7.1.7
+Version: 7.2.0
 
 Database services (mysql, postgres...) for wex
 
@@ -80,8 +80,8 @@ Visit the [Wexample Suite documentation](https://docs.wexample.com) for the comp
 
 ## Dependencies
 
-- wexample-wex-addon-app: >=11.0.0
-- wexample-wex-core: >=16.0.0
+- wexample-wex-addon-app: >=11.1.0
+- wexample-wex-core: >=17.0.0
 
 ## Versioning & Compatibility Policy
 
