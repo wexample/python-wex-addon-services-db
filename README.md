@@ -1,6 +1,6 @@
 # wex_addon_services_db
 
-Version: 7.2.0
+Version: 7.3.0
 
 Database services (mysql, postgres...) for wex
 
