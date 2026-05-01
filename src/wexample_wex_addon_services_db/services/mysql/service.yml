@@ -20,3 +20,9 @@ vars:
   SERVICE_MYSQL_PORT:
     default: "3306"
     description: "MySQL port"
+install_config:
+  "service.{{ name }}.host": "{{ app_name }}_{{ name }}"
+  "service.{{ name }}.name": "{{ app_name }}"
+  "service.{{ name }}.password": "{{ token() }}"
+  "service.{{ name }}.port": 3306
+  "service.{{ name }}.user": "root"

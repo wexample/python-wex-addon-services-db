@@ -9,3 +9,9 @@ vars:
   SERVICE_SQLSERVER_PASSWORD:
     required: true
     description: "SQL Server SA password (min 8 chars, mixed case, digit, special char)"
+install_config:
+  "service.{{ name }}.host": "{{ app_name }}_{{ name }}"
+  "service.{{ name }}.name": "{{ app_name }}"
+  "service.{{ name }}.password": "{{ token() }}"
+  "service.{{ name }}.port": 1433
+  "service.{{ name }}.user": "sa"
