@@ -3,3 +3,7 @@ tags:
   - db
 docker:
   compose: docker/docker-compose.yml
+install_config:
+  "service.{{ name }}.host": "{{ app_name }}_{{ name }}"
+  "service.{{ name }}.port_bolt": 7687
+  "service.{{ name }}.port_http": 7474

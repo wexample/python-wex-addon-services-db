@@ -15,3 +15,9 @@ vars:
   SERVICE_POSTGRES_PASSWORD:
     required: true
     description: "PostgreSQL password"
+install_config:
+  "service.{{ name }}.host": "{{ app_name }}_{{ name }}"
+  "service.{{ name }}.name": "{{ app_name }}"
+  "service.{{ name }}.password": "{{ token() }}"
+  "service.{{ name }}.port": 5432
+  "service.{{ name }}.user": "postgres"
