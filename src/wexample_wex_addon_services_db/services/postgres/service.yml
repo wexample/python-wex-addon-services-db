@@ -11,13 +11,14 @@ vars:
     description: "PostgreSQL database name"
   SERVICE_POSTGRES_USER:
     required: true
+    default: "postgres"
     description: "PostgreSQL username"
   SERVICE_POSTGRES_PASSWORD:
-    required: true
-    description: "PostgreSQL password"
+    generated: token
+    description: "PostgreSQL password (auto-generated)"
 install_config:
   "service.{{ name }}.host": "{{ app_name }}_{{ name }}"
-  "service.{{ name }}.name": "{{ app_name }}"
-  "service.{{ name }}.password": "{{ token() }}"
+  "service.{{ name }}.name": "${SERVICE_POSTGRES_NAME}"
+  "service.{{ name }}.password": "${SERVICE_POSTGRES_PASSWORD}"
   "service.{{ name }}.port": 5432
-  "service.{{ name }}.user": "postgres"
+  "service.{{ name }}.user": "${SERVICE_POSTGRES_USER}"
