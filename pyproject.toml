@@ -4,13 +4,13 @@ build-backend = "pdm.backend"
 
 [project]
 name = "wexample-wex-addon-services-db"
-version = "9.1.0"
+version = "9.1.1"
 description = "Database services (mysql, postgres...) for wex"
 authors = [{name = "weeger", email = "contact@wexample.com"}]
 requires-python = ">=3.10"
 classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Operating System :: OS Independent"]
 dependencies = [
-    "wexample-wex-addon-app>=16.2.0",
+    "wexample-wex-addon-app>=16.3.0",
     "wexample-wex-core>=20.3.0",
 ]
 
