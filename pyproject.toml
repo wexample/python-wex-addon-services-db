@@ -4,50 +4,21 @@ build-backend = "pdm.backend"
 
 [project]
 name = "wexample-wex-addon-services-db"
-version = "9.1.3"
+version = "0.0.1"
 description = "Database services (mysql, postgres...) for wex"
 authors = [{name = "weeger", email = "contact@wexample.com"}]
 requires-python = ">=3.10"
 classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Operating System :: OS Independent"]
 dependencies = [
-    "wexample-wex-addon-app>=16.6.0",
-    "wexample-wex-core>=20.3.0",
+    "wexample-wex-addon-app>=1.0.0",
+    "wexample-wex-core>=7.0.0",
 ]
-
-[project.readme]
-file = "README.md"
-content-type = "text/markdown"
-
-[project.license]
-text = "MIT"
-
-[project.optional-dependencies]
-dev = [
-    "pytest",
-    "pytest-cov",
-]
-
-[tool.setuptools.packages.find]
-include = ["*"]
-exclude = ["wexample_wex_addon_services_db.testing*"]
-
-[tool.pdm]
-distribution = true
 
 [tool.pdm.build]
-package-dir = "src"
-
-[[tool.pdm.build.packages]]
-include = "wexample_wex_addon_services_db"
-from = "src"
+includes = ["src/"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
-testpaths = ["tests"]
 
-[tool.coverage.run]
-source = ["wexample_wex_addon_services_db"]
-omit = ["*/tests/*", "*/.venv/*", "*/venv/*"]
-
-[tool.coverage.report]
-exclude_lines = ["pragma: no cover", "def __repr__", "raise AssertionError", "raise NotImplementedError", "if __name__ == .__main__.:", "if TYPE_CHECKING:", "@abstractmethod"]
+[project.optional-dependencies]
+dev = ["pytest"]

@@ -7,8 +7,9 @@ from wexample_wex_core.decorator.command import command
 from wexample_wex_core.decorator.option import option
 
 if TYPE_CHECKING:
-    from wexample_wex_addon_app.service.app_service import AppService
     from wexample_wex_core.context.execution_context import ExecutionContext
+
+    from wexample_wex_addon_app.service.app_service import AppService
 
 
 @option(
@@ -18,9 +19,7 @@ if TYPE_CHECKING:
     required=True,
     description="Dump directory name",
 )
-@command(
-    type=COMMAND_TYPE_SERVICE, description="Dump the mongo database to a directory"
-)
+@command(type=COMMAND_TYPE_SERVICE, description="Dump the mongo database to a directory")
 def mongo__db__dump(
     context: ExecutionContext,
     service: AppService,
@@ -34,9 +33,7 @@ def mongo__db__dump(
     app_project_name = runtime.search("app.project_name").get_str()
     container_name = f"{app_project_name}_{service.name}"
 
-    dumps_dir = (
-        service.app_workdir.get_path() / WORKDIR_SETUP_DIR / service.name / "dumps"
-    )
+    dumps_dir = service.app_workdir.get_path() / WORKDIR_SETUP_DIR / service.name / "dumps"
     dumps_dir.mkdir(parents=True, exist_ok=True)
 
     result = subprocess.run(

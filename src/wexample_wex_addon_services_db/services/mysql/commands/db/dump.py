@@ -7,8 +7,10 @@ from wexample_wex_core.decorator.command import command
 from wexample_wex_core.decorator.option import option
 
 if TYPE_CHECKING:
-    from wexample_wex_addon_app.service.app_service import AppService
+    from wexample_app.response.abstract_response import AbstractResponse
     from wexample_wex_core.context.execution_context import ExecutionContext
+
+    from wexample_wex_addon_app.service.app_service import AppService
 
 
 @option(
@@ -17,9 +19,7 @@ if TYPE_CHECKING:
     required=True,
     description="Dump file name (without extension)",
 )
-@command(
-    type=COMMAND_TYPE_SERVICE, description="Dump the mysql database to a .sql file"
-)
+@command(type=COMMAND_TYPE_SERVICE, description="Dump the mysql database to a .sql file")
 def mysql__db__dump(
     context: ExecutionContext,
     service: AppService,
@@ -33,24 +33,16 @@ def mysql__db__dump(
     app_project_name = runtime.search("app.project_name").get_str()
     container_name = f"{app_project_name}_{service.name}"
 
-    db_name = (
-        runtime.search("db.main").get_str_or_none()
-        or runtime.search("app.name").get_str()
-    )
+    db_name = runtime.search("db.main").get_str_or_none() or runtime.search("app.name").get_str()
 
     sql_file = f"{file_name}.sql"
-    dumps_dir = (
-        service.app_workdir.get_path() / WORKDIR_SETUP_DIR / service.name / "dumps"
-    )
+    dumps_dir = service.app_workdir.get_path() / WORKDIR_SETUP_DIR / service.name / "dumps"
     dumps_dir.mkdir(parents=True, exist_ok=True)
 
     result = subprocess.run(
         [
-            "docker",
-            "exec",
-            container_name,
-            "bash",
-            "-c",
+            "docker", "exec", container_name,
+            "bash", "-c",
             f"mysqldump --defaults-extra-file=/tmp/mysql.cnf {db_name} > /var/www/dumps/{sql_file}",
         ],
         capture_output=True,

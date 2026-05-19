@@ -7,23 +7,3 @@ db:
   dump_extension: sql
 docker:
   compose: docker/docker-compose.yml
-vars:
-  SERVICE_MYSQL_NAME:
-    required: true
-    description: "MySQL database name"
-  SERVICE_MYSQL_USER:
-    required: true
-    default: "root"
-    description: "MySQL username"
-  SERVICE_MYSQL_PASSWORD:
-    generated: token
-    description: "MySQL password (auto-generated)"
-  SERVICE_MYSQL_PORT:
-    default: "3306"
-    description: "MySQL port"
-install_config:
-  "service.{{ name }}.host": "{{ app_name }}_{{ name }}"
-  "service.{{ name }}.name": "${SERVICE_MYSQL_NAME}"
-  "service.{{ name }}.password": "${SERVICE_MYSQL_PASSWORD}"
-  "service.{{ name }}.port": "${SERVICE_MYSQL_PORT}"
-  "service.{{ name }}.user": "${SERVICE_MYSQL_USER}"

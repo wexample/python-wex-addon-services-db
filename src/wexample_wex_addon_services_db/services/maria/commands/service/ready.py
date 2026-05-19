@@ -4,15 +4,15 @@ from typing import TYPE_CHECKING
 
 from wexample_wex_core.const.globals import COMMAND_TYPE_SERVICE
 from wexample_wex_core.decorator.command import command
-
 from wexample_wex_addon_services_db.services.mysql.commands.service.ready import (
-    check_mysql_ready,
+    mysql__service__ready,
 )
 
 if TYPE_CHECKING:
     from wexample_app.response.boolean_response import BooleanResponse
-    from wexample_wex_addon_app.service.app_service import AppService
     from wexample_wex_core.context.execution_context import ExecutionContext
+
+    from wexample_wex_addon_app.service.app_service import AppService
 
 
 @command(type=COMMAND_TYPE_SERVICE, description="Check if maria service is ready")
@@ -20,4 +20,4 @@ def maria__service__ready(
     context: ExecutionContext,
     service: AppService,
 ) -> BooleanResponse:
-    return check_mysql_ready(context=context, service=service)
+    return mysql__service__ready(context=context, service=service)

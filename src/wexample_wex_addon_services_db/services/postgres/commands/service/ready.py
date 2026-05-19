@@ -7,8 +7,9 @@ from wexample_wex_core.decorator.command import command
 
 if TYPE_CHECKING:
     from wexample_app.response.boolean_response import BooleanResponse
-    from wexample_wex_addon_app.service.app_service import AppService
     from wexample_wex_core.context.execution_context import ExecutionContext
+
+    from wexample_wex_addon_app.service.app_service import AppService
 
 
 @command(type=COMMAND_TYPE_SERVICE, description="Check if postgres service is ready")
@@ -24,10 +25,7 @@ def postgres__service__ready(
     app_project_name = runtime.search("app.project_name").get_str()
     container_name = f"{app_project_name}_{service.name}"
     user = runtime.search(f"service.{service.name}.user").get_str_or_default("postgres")
-    db_name = (
-        runtime.search("db.main").get_str_or_none()
-        or runtime.search("app.name").get_str()
-    )
+    db_name = runtime.search("db.main").get_str_or_none() or runtime.search("app.name").get_str()
     password = runtime.search(f"service.{service.name}.password").get_str_or_default("")
 
     result = subprocess.run(

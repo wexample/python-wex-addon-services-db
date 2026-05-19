@@ -7,8 +7,9 @@ from wexample_wex_core.decorator.command import command
 from wexample_wex_core.decorator.option import option
 
 if TYPE_CHECKING:
-    from wexample_wex_addon_app.service.app_service import AppService
     from wexample_wex_core.context.execution_context import ExecutionContext
+
+    from wexample_wex_addon_app.service.app_service import AppService
 
 
 @option(
@@ -28,9 +29,7 @@ def mysql__db__dumps_list(
 
     from wexample_app.const.globals import WORKDIR_SETUP_DIR
 
-    dumps_dir = (
-        service.app_workdir.get_path() / WORKDIR_SETUP_DIR / service.name / "dumps"
-    )
+    dumps_dir = service.app_workdir.get_path() / WORKDIR_SETUP_DIR / service.name / "dumps"
 
     dump_files = []
     for pattern in ["*.sql", "*.zip"]:

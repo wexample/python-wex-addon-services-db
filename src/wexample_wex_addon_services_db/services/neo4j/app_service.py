@@ -4,7 +4,7 @@ from wexample_wex_addon_app.service.app_service import AppService as BaseAppServ
 
 
 class AppService(BaseAppService):
-    def get_workdir_contribution(self, workdir) -> dict:
+    def get_workdir_contribution(self) -> dict:
         from wexample_filestate.const.disk import DiskItemType
 
         # Neo4j container runs as uid 7474 (neo4j user)
@@ -12,23 +12,8 @@ class AppService(BaseAppService):
 
         return {
             "children": [
-                {
-                    "name": "logs",
-                    "type": DiskItemType.DIRECTORY,
-                    "should_exist": True,
-                    "mode": neo4j_mode,
-                },
-                {
-                    "name": "data",
-                    "type": DiskItemType.DIRECTORY,
-                    "should_exist": True,
-                    "mode": neo4j_mode,
-                },
-                {
-                    "name": "plugins",
-                    "type": DiskItemType.DIRECTORY,
-                    "should_exist": True,
-                    "mode": neo4j_mode,
-                },
+                {"name": "logs", "type": DiskItemType.DIRECTORY, "should_exist": True, "mode": neo4j_mode},
+                {"name": "data", "type": DiskItemType.DIRECTORY, "should_exist": True, "mode": neo4j_mode},
+                {"name": "plugins", "type": DiskItemType.DIRECTORY, "should_exist": True, "mode": neo4j_mode},
             ]
         }
