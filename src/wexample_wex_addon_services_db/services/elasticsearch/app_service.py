@@ -12,8 +12,18 @@ class AppService(BaseAppService):
 
         return {
             "children": [
-                {"name": "elasticsearch", "type": DiskItemType.DIRECTORY, "should_exist": True, "children": [
-                    {"name": "data", "type": DiskItemType.DIRECTORY, "should_exist": True, "mode": es_mode},
-                ]},
+                {
+                    "name": "elasticsearch",
+                    "type": DiskItemType.DIRECTORY,
+                    "should_exist": True,
+                    "children": [
+                        {
+                            "name": "data",
+                            "type": DiskItemType.DIRECTORY,
+                            "should_exist": True,
+                            "mode": es_mode,
+                        },
+                    ],
+                },
             ]
         }

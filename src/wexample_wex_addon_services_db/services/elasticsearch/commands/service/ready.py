@@ -11,7 +11,9 @@ if TYPE_CHECKING:
     from wexample_wex_core.context.execution_context import ExecutionContext
 
 
-@command(type=COMMAND_TYPE_SERVICE, description="Check if elasticsearch service is ready")
+@command(
+    type=COMMAND_TYPE_SERVICE, description="Check if elasticsearch service is ready"
+)
 def elasticsearch__service__ready(
     context: ExecutionContext,
     service: AppService,
@@ -25,7 +27,14 @@ def elasticsearch__service__ready(
     container_name = f"{app_project_name}_{service.name}"
 
     result = subprocess.run(
-        ["docker", "exec", container_name, "curl", "-sf", "http://localhost:9200/_cluster/health"],
+        [
+            "docker",
+            "exec",
+            container_name,
+            "curl",
+            "-sf",
+            "http://localhost:9200/_cluster/health",
+        ],
         capture_output=True,
     )
 

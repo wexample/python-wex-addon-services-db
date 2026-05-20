@@ -7,9 +7,8 @@ from wexample_wex_core.decorator.command import command
 
 if TYPE_CHECKING:
     from wexample_app.response.boolean_response import BooleanResponse
-    from wexample_wex_core.context.execution_context import ExecutionContext
-
     from wexample_wex_addon_app.service.app_service import AppService
+    from wexample_wex_core.context.execution_context import ExecutionContext
 
 
 @command(type=COMMAND_TYPE_SERVICE, description="Check if sqlserver service is ready")

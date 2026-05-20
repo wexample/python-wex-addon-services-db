@@ -12,8 +12,23 @@ class AppService(BaseAppService):
 
         return {
             "children": [
-                {"name": "logs", "type": DiskItemType.DIRECTORY, "should_exist": True, "mode": neo4j_mode},
-                {"name": "data", "type": DiskItemType.DIRECTORY, "should_exist": True, "mode": neo4j_mode},
-                {"name": "plugins", "type": DiskItemType.DIRECTORY, "should_exist": True, "mode": neo4j_mode},
+                {
+                    "name": "logs",
+                    "type": DiskItemType.DIRECTORY,
+                    "should_exist": True,
+                    "mode": neo4j_mode,
+                },
+                {
+                    "name": "data",
+                    "type": DiskItemType.DIRECTORY,
+                    "should_exist": True,
+                    "mode": neo4j_mode,
+                },
+                {
+                    "name": "plugins",
+                    "type": DiskItemType.DIRECTORY,
+                    "should_exist": True,
+                    "mode": neo4j_mode,
+                },
             ]
         }

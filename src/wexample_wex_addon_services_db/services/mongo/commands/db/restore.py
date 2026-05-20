@@ -7,9 +7,8 @@ from wexample_wex_core.decorator.command import command
 from wexample_wex_core.decorator.option import option
 
 if TYPE_CHECKING:
-    from wexample_wex_core.context.execution_context import ExecutionContext
-
     from wexample_wex_addon_app.service.app_service import AppService
+    from wexample_wex_core.context.execution_context import ExecutionContext
 
 
 @option(
@@ -58,5 +57,9 @@ def mongo__db__restore(
         raise RuntimeError(f"mongorestore failed:\n{result.stderr}")
 
     return str(
-        service.app_workdir.get_path() / WORKDIR_SETUP_DIR / service.name / "dumps" / file_name
+        service.app_workdir.get_path()
+        / WORKDIR_SETUP_DIR
+        / service.name
+        / "dumps"
+        / file_name
     )

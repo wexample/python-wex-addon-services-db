@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING
 
 from wexample_wex_core.const.globals import COMMAND_TYPE_SERVICE
 from wexample_wex_core.decorator.command import command
+
 from wexample_wex_addon_services_db.services.mysql.commands.service.install import (
     mysql__service__install,
 )

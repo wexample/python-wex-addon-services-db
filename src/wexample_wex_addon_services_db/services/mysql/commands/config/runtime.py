@@ -6,17 +6,16 @@ from wexample_wex_core.const.globals import COMMAND_TYPE_SERVICE
 from wexample_wex_core.decorator.command import command
 
 if TYPE_CHECKING:
-    from wexample_wex_core.context.execution_context import ExecutionContext
-
     from wexample_wex_addon_app.service.app_service import AppService
+    from wexample_wex_core.context.execution_context import ExecutionContext
 
 MYSQL_CONF_FILE = "mysql.cnf"
 
 
 @command(type=COMMAND_TYPE_SERVICE, description="Write mysql runtime configuration")
 def mysql__config__runtime(
-        context: ExecutionContext,
-        service: AppService,
+    context: ExecutionContext,
+    service: AppService,
 ) -> None:
     import os
 
@@ -32,7 +31,9 @@ def mysql__config__runtime(
     config = app_workdir.get_config()
     user = config.search(f"service.{service_name}.user").get_str_or_default("root")
     password = config.search(f"service.{service_name}.password").get_str_or_default("")
-    db_name = config.search(f"service.{service_name}.name").get_str_or_default(service_name)
+    db_name = config.search(f"service.{service_name}.name").get_str_or_default(
+        service_name
+    )
 
     # Write mysql.cnf in .wex/tmp/
     tmp_dir = app_workdir.get_path() / WORKDIR_SETUP_DIR / CORE_DIR_NAME_TMP

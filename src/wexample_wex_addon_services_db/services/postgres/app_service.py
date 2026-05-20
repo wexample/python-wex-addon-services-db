@@ -5,8 +5,8 @@ from wexample_wex_addon_app.service.app_service import AppService as BaseAppServ
 
 class AppService(BaseAppService):
     def get_workdir_contribution(self) -> dict:
-        from wexample_filestate.const.disk import DiskItemType
         from wexample_app.const.globals import WORKDIR_SETUP_DIR
+        from wexample_filestate.const.disk import DiskItemType
 
         return {
             "children": [
