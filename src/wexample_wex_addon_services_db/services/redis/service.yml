@@ -3,14 +3,3 @@ tags:
   - db
 docker:
   compose: docker/docker-compose.yml
-vars:
-  SERVICE_REDIS_PASSWORD:
-    generated: token
-    description: "Redis password (auto-generated)"
-  SERVICE_REDIS_PORT:
-    default: "6379"
-    description: "Redis port"
-install_config:
-  "service.{{ name }}.host": "{{ app_name }}_{{ name }}"
-  "service.{{ name }}.password": "${SERVICE_REDIS_PASSWORD}"
-  "service.{{ name }}.port": "${SERVICE_REDIS_PORT}"

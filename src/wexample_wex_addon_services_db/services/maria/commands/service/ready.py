@@ -6,7 +6,7 @@ from wexample_wex_core.const.globals import COMMAND_TYPE_SERVICE
 from wexample_wex_core.decorator.command import command
 
 from wexample_wex_addon_services_db.services.mysql.commands.service.ready import (
-    check_mysql_ready,
+    mysql__service__ready,
 )
 
 if TYPE_CHECKING:
@@ -20,4 +20,4 @@ def maria__service__ready(
     context: ExecutionContext,
     service: AppService,
 ) -> BooleanResponse:
-    return check_mysql_ready(context=context, service=service)
+    return mysql__service__ready(context=context, service=service)
