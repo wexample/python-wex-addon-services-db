@@ -22,7 +22,7 @@ def mongo__service__install(
     config_file = service.app_workdir.get_config_file()
     config = config_file.read_config()
 
-    config.set_by_path(f"service.{service.name}.host", service.name)
+    config.set_by_path(f"service.{service.name}.host", f"{app_name}_{service.name}")
     config.set_by_path(f"service.{service.name}.name", app_name)
     config.set_by_path(f"service.{service.name}.port", 27017)
 
