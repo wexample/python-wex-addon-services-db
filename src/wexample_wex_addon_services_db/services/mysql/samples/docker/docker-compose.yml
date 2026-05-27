@@ -1,0 +1,5 @@
+services:
+  mysql:
+    extends:
+      file: ${SERVICE_MYSQL_COMPOSE}
+      service: mysql

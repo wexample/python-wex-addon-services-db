@@ -1,0 +1,5 @@
+services:
+  mongo:
+    extends:
+      file: ${SERVICE_MONGO_COMPOSE}
+      service: mongo
