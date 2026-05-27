@@ -1,0 +1,5 @@
+services:
+  postgres:
+    extends:
+      file: ${SERVICE_POSTGRES_COMPOSE}
+      service: postgres

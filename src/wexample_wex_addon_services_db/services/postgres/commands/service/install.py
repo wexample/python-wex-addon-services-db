@@ -18,15 +18,15 @@ def postgres__service__install(
     context: ExecutionContext,
     service: AppService,
 ) -> None:
-    from wexample_helpers.helpers.string import string_random_password
+    from wexample_helpers.helpers.string import string_random_token
 
     app_name = service.app_workdir.get_config().search("global.name").get_str()
     config_file = service.app_workdir.get_config_file()
     config = config_file.read_config()
 
-    config.set_by_path(f"service.{service.name}.host", f"{app_name}_{service.name}")
+    config.set_by_path(f"service.{service.name}.host", service.name)
     config.set_by_path(f"service.{service.name}.name", app_name)
-    config.set_by_path(f"service.{service.name}.password", string_random_password())
+    config.set_by_path(f"service.{service.name}.password", string_random_token())
     config.set_by_path(f"service.{service.name}.port", 5432)
     config.set_by_path(f"service.{service.name}.user", "postgres")
 
