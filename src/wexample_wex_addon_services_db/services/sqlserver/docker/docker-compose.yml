@@ -11,4 +11,6 @@ services:
       - ${APP_SETUP_PATH}sqlserver/log:/var/opt/sqlserver/log
       - ${APP_SETUP_PATH}sqlserver/mssql:/var/opt/mssql
     networks:
-      - wex_net
+      wex_net:
+        aliases:
+          - ${APP_NAME}_sqlserver

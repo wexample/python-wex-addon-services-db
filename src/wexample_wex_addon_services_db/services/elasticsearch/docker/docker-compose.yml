@@ -18,7 +18,9 @@ services:
       - "9200:9200"
       - "9300:9300"
     networks:
-      - wex_net
+      wex_net:
+        aliases:
+          - ${APP_NAME}_elasticsearch
     deploy:
       resources:
         limits:

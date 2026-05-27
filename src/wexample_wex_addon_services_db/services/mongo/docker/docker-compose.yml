@@ -7,4 +7,6 @@ services:
       - ${APP_SETUP_PATH}mongo/data:/data/db
       - ${APP_SETUP_PATH}mongo/dumps:/var/www/dumps
     networks:
-      - wex_net
+      wex_net:
+        aliases:
+          - ${APP_NAME}_mongo

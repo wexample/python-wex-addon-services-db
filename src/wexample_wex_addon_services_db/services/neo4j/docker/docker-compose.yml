@@ -3,4 +3,6 @@ services:
     container_name: ${APP_PROJECT_NAME}_neo4j
     image: neo4j:5.25.1
     networks:
-      - wex_net
+      wex_net:
+        aliases:
+          - ${APP_NAME}_neo4j

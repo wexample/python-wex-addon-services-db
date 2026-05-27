@@ -11,4 +11,6 @@ services:
       - ${APP_SETUP_PATH}postgres/data:/var/lib/postgresql/data
       - ${APP_SETUP_PATH}postgres/dumps:/var/www/dumps
     networks:
-      - wex_net
+      wex_net:
+        aliases:
+          - ${APP_NAME}_postgres

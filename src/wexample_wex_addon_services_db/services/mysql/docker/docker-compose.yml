@@ -12,4 +12,6 @@ services:
       - ${APP_SETUP_PATH}mysql/dumps:/var/www/dumps
       - ${APP_SETUP_PATH}tmp/mysql.cnf:/tmp/mysql.cnf
     networks:
-      - wex_net
+      wex_net:
+        aliases:
+          - ${APP_NAME}_mysql
