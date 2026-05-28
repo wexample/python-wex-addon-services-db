@@ -33,7 +33,7 @@ def clickhouse__service__ready(
             container_name,
             "wget",
             "-qO-",
-            "http://localhost:8123/ping",
+            "http://127.0.0.1:8123/ping",
         ],
         capture_output=True,
     )
