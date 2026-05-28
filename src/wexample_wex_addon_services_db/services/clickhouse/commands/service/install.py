@@ -29,9 +29,7 @@ def clickhouse__service__install(
         or string_random_token()
     )
 
-    config.set_by_path(
-        f"service.{service.name}.host", f"{app_name}_{service.name}"
-    )
+    config.set_by_path(f"service.{service.name}.host", f"{app_name}_{service.name}")
     config.set_by_path(f"service.{service.name}.name", app_name)
     config.set_by_path(f"service.{service.name}.password", password)
     config.set_by_path(f"service.{service.name}.port_http", 8123)
