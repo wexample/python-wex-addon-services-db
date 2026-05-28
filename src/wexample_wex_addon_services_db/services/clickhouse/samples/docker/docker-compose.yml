@@ -1,0 +1,5 @@
+services:
+  clickhouse:
+    extends:
+      file: ${SERVICE_CLICKHOUSE_COMPOSE}
+      service: clickhouse

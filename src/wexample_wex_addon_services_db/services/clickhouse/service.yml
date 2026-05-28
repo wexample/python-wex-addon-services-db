@@ -1,0 +1,6 @@
+name: clickhouse
+tags:
+  - db
+  - analytics
+docker:
+  compose: docker/docker-compose.yml
