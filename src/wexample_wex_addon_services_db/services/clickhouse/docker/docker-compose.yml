@@ -1,0 +1,23 @@
+services:
+  clickhouse:
+    container_name: ${APP_PROJECT_NAME}_clickhouse
+    image: clickhouse/clickhouse-server:24.8-alpine
+    environment:
+      - CLICKHOUSE_DB=${SERVICE_CLICKHOUSE_NAME}
+      - CLICKHOUSE_USER=${SERVICE_CLICKHOUSE_USER}
+      - CLICKHOUSE_PASSWORD=${SERVICE_CLICKHOUSE_PASSWORD}
+      - CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    volumes:
+      - ${APP_SETUP_PATH}clickhouse/data:/var/lib/clickhouse
+      - ${APP_SETUP_PATH}clickhouse/logs:/var/log/clickhouse-server
+    extends:
+      file: ${SERVICE_DEFAULT_COMPOSE}
+      service: default
+    networks:
+      wex_net:
+        aliases:
+          - ${APP_NAME}_clickhouse
