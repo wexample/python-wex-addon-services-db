@@ -34,7 +34,8 @@ def postgres__db__dump(
     app_project_name = runtime.search("app.project_name").get_str()
     container_name = f"{app_project_name}_{service.name}"
     db_name = (
-        runtime.search("db.main").get_str_or_none()
+        runtime.search(f"service.{service.name}.name").get_str_or_none()
+        or runtime.search("db.main").get_str_or_none()
         or runtime.search("app.name").get_str()
     )
     user = runtime.search(f"service.{service.name}.user").get_str_or_default("postgres")

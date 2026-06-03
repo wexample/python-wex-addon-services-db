@@ -37,6 +37,7 @@ def postgres__db__go(
     container_name = f"{app_project_name}_{service.name}"
     db_name = (
         database
+        or runtime.search(f"service.{service.name}.name").get_str_or_none()
         or runtime.search("db.main").get_str_or_none()
         or runtime.search("app.name").get_str()
     )
