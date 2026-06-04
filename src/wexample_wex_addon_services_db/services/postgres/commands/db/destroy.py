@@ -43,10 +43,15 @@ def postgres__db__destroy(
     container_name = f"{app_project_name}_{service.name}"
     db_name = (
         database
+        or runtime.search(f"service.{service.name}.name").get_str_or_none()
         or runtime.search("db.main").get_str_or_none()
         or runtime.search("app.name").get_str()
     )
-    fallback_database = "postgres"
+    # Use `template1` (always present, never the active app db) when the
+    # target db itself is named `postgres` — otherwise psql would connect to
+    # the very db we're about to drop and postgres refuses with "cannot drop
+    # the currently open database".
+    fallback_database = "template1" if db_name == "postgres" else "postgres"
     user = runtime.search(f"service.{service.name}.user").get_str_or_default("postgres")
     password = runtime.search(f"service.{service.name}.password").get_str_or_default("")
 

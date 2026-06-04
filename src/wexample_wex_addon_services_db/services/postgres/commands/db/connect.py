@@ -38,10 +38,8 @@ def postgres__db__connect(
     password = runtime.search(f"service.{service.name}.password").get_str_or_default("")
     db_name = (
         database
-        or runtime.search("db.main").get_str_or_none()
-        or runtime.search(f"service.{service.name}.name").get_str_or_default(
-            service.name
-        )
+        or runtime.search(f"service.{service.name}.name").get_str_or_none()
+        or runtime.search("db.main").get_str_or_default(service.name)
     )
 
     return f'{protocol}://{user}:"{password}"@localhost/{db_name}'
