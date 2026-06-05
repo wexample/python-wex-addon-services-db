@@ -3,6 +3,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from wexample_cli.decorator.command import command
+from wexample_cli.const.tags import AudienceTag, EffectTag, ScopeTag
+from wexample_wex_addon_services_db.const.tags import DomainTag
 from wexample_wex_core.const.globals import COMMAND_TYPE_SERVICE
 
 if TYPE_CHECKING:
@@ -11,7 +13,20 @@ if TYPE_CHECKING:
     from wexample_wex_addon_app.service.app_service import AppService
 
 
-@command(type=COMMAND_TYPE_SERVICE, description="Check if clickhouse service is ready")
+@command(type=COMMAND_TYPE_SERVICE, description="Check if clickhouse service is ready",
+    tags=[
+        DomainTag.DB,
+        DomainTag.DB_CLICKHOUSE,
+        DomainTag.SERVICE,
+        EffectTag.IDEMPOTENT,
+        EffectTag.NETWORK_CALL,
+        EffectTag.READ_ONLY,
+        EffectTag.SUBPROCESS_SPAWN,
+        AudienceTag.AGENT_SAFE,
+        ScopeTag.APP,
+        ScopeTag.LOCAL,
+    ],
+)
 def clickhouse__service__ready(
     context: ExecutionContext,
     service: AppService,

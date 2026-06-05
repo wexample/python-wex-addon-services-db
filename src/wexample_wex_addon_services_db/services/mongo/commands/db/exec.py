@@ -4,6 +4,8 @@ from typing import TYPE_CHECKING
 
 from wexample_cli.decorator.command import command
 from wexample_cli.decorator.option import option
+from wexample_cli.const.tags import AudienceTag, EffectTag, ScopeTag
+from wexample_wex_addon_services_db.const.tags import DomainTag
 from wexample_wex_core.const.globals import COMMAND_TYPE_SERVICE
 
 if TYPE_CHECKING:
@@ -19,7 +21,17 @@ if TYPE_CHECKING:
     required=True,
     description="Mongo command to execute",
 )
-@command(type=COMMAND_TYPE_SERVICE, description="Execute a Mongo command in mongosh")
+@command(type=COMMAND_TYPE_SERVICE, description="Execute a Mongo command in mongosh",
+    tags=[
+        DomainTag.DB,
+        DomainTag.DB_MONGO,
+        EffectTag.SUBPROCESS_SPAWN,
+        EffectTag.WRITE,
+        AudienceTag.AGENT_SAFE,
+        ScopeTag.APP,
+        ScopeTag.LOCAL,
+    ],
+)
 def mongo__db__exec(
     context: ExecutionContext,
     service: AppService,
