@@ -4,6 +4,8 @@ from typing import TYPE_CHECKING
 
 from wexample_cli.decorator.command import command
 from wexample_cli.decorator.option import option
+from wexample_cli.const.tags import AudienceTag, EffectTag, ScopeTag
+from wexample_wex_addon_services_db.const.tags import DomainTag
 from wexample_wex_core.const.globals import COMMAND_TYPE_SERVICE
 
 if TYPE_CHECKING:
@@ -22,6 +24,14 @@ if TYPE_CHECKING:
 @command(
     type=COMMAND_TYPE_SERVICE,
     description="Open an interactive SQL Server CLI in the container",
+    tags=[
+        DomainTag.DB,
+        DomainTag.DB_SQLSERVER,
+        EffectTag.SUBPROCESS_SPAWN,
+        AudienceTag.HUMAN_ONLY,
+        ScopeTag.APP,
+        ScopeTag.LOCAL,
+    ],
 )
 def sqlserver__db__go(
     context: ExecutionContext,
