@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from wexample_cli.decorator.command import command
 from wexample_cli.const.tags import AudienceTag, EffectTag, ScopeTag
-from wexample_wex_addon_services_db.const.tags import DomainTag
+from wexample_cli.decorator.command import command
 from wexample_wex_core.const.globals import COMMAND_TYPE_SERVICE
 
+from wexample_wex_addon_services_db.const.tags import DomainTag
 from wexample_wex_addon_services_db.services.mysql.commands.db.go import mysql__db__go
 
 if TYPE_CHECKING:

@@ -2,11 +2,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from wexample_cli.const.tags import AudienceTag, EffectTag, ScopeTag
 from wexample_cli.decorator.command import command
 from wexample_cli.decorator.option import option
-from wexample_cli.const.tags import AudienceTag, EffectTag, ScopeTag
-from wexample_wex_addon_services_db.const.tags import DomainTag
 from wexample_wex_core.const.globals import COMMAND_TYPE_SERVICE
+
+from wexample_wex_addon_services_db.const.tags import DomainTag
 
 if TYPE_CHECKING:
     from wexample_cli.context.execution_context import ExecutionContext
@@ -19,7 +20,9 @@ if TYPE_CHECKING:
     required=False,
     description="Database name (defaults to db.main from runtime config)",
 )
-@command(type=COMMAND_TYPE_SERVICE, description="Drop and recreate the mysql database",
+@command(
+    type=COMMAND_TYPE_SERVICE,
+    description="Drop and recreate the mysql database",
     tags=[
         DomainTag.DB,
         DomainTag.DB_MYSQL,
