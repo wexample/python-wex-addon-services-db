@@ -24,6 +24,7 @@ class AppService(BaseAppService):
                                 {
                                     "name": "mysql.cnf",
                                     "type": DiskItemType.FILE,
+                                    "should_exist": True,
                                     "mode": {
                                         "permissions": "600",
                                     },
