@@ -11,7 +11,7 @@ services:
     volumes:
       - ${APP_SETUP_PATH}mysql/data:/var/lib/mysql
       - ${APP_SETUP_PATH}mysql/dumps:/var/www/dumps
-      - ${APP_SETUP_PATH}tmp/mysql.cnf:/tmp/mysql.cnf
+      - ${APP_SETUP_PATH}local/mysql.cnf:/tmp/mysql.cnf
     networks:
       wex_net:
         aliases:

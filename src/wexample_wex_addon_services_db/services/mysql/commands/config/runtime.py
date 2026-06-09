@@ -34,10 +34,8 @@ def mysql__config__runtime(
 ) -> None:
     import os
 
-    from wexample_app.const.globals import WORKDIR_SETUP_DIR
     from wexample_config.config_value.nested_config_value import NestedConfigValue
     from wexample_helpers.helpers.dict import dict_merge
-    from wexample_wex_core.const.globals import CORE_DIR_NAME_TMP
 
     app_workdir = service.app_workdir
     service_name = service.name
@@ -50,10 +48,7 @@ def mysql__config__runtime(
         service_name
     )
 
-    # Write mysql.cnf in .wex/tmp/
-    tmp_dir = app_workdir.get_path() / WORKDIR_SETUP_DIR / CORE_DIR_NAME_TMP
-    tmp_dir.mkdir(parents=True, exist_ok=True)
-    cnf_path = tmp_dir / MYSQL_CONF_FILE
+    cnf_path = app_workdir.get_local_dir_path() / MYSQL_CONF_FILE
     cnf_path.write_text(
         f"[client]{os.linesep}"
         f'user = "{user}"{os.linesep}'

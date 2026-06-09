@@ -12,7 +12,7 @@ services:
     volumes:
       - ${APP_SETUP_PATH}maria/data:/var/lib/mysql
       - ${APP_SETUP_PATH}maria/dumps:/var/www/dumps
-      - ${APP_SETUP_PATH}tmp/mysql.cnf:/tmp/mysql.cnf
+      - ${APP_SETUP_PATH}local/mysql.cnf:/tmp/mysql.cnf
     ports:
       - ${SERVICE_MARIA_PORT}:3306
     networks:
