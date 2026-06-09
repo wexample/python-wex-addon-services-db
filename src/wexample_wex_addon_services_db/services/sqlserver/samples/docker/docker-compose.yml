@@ -1,5 +1,6 @@
 services:
   sqlserver:
+    restart: unless-stopped
     extends:
       file: ${SERVICE_SQLSERVER_COMPOSE}
       service: sqlserver

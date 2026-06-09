@@ -1,5 +1,6 @@
 services:
   clickhouse:
+    restart: unless-stopped
     extends:
       file: ${SERVICE_CLICKHOUSE_COMPOSE}
       service: clickhouse

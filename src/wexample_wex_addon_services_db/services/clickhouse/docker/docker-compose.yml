@@ -1,5 +1,6 @@
 services:
   clickhouse:
+    restart: unless-stopped
     container_name: ${APP_PROJECT_NAME}_clickhouse
     image: clickhouse/clickhouse-server:24.8-alpine
     environment:

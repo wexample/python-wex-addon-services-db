@@ -59,7 +59,7 @@ def mysql__config__runtime(
         f'user = "{user}"{os.linesep}'
         f'password = "{password}"{os.linesep}'
     )
-    cnf_path.chmod(0o644)
+    cnf_path.chmod(0o600)
 
     # Write db.main into runtime config
     base = app_workdir.build_runtime_config_value().to_dict()

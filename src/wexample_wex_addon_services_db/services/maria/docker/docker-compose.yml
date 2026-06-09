@@ -1,5 +1,6 @@
 services:
   maria:
+    restart: unless-stopped
     container_name: ${APP_PROJECT_NAME}_maria
     image: mariadb:10.9
     environment:

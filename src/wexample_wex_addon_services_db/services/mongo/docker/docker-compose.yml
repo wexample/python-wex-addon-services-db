@@ -1,5 +1,6 @@
 services:
   mongo:
+    restart: unless-stopped
     container_name: ${APP_PROJECT_NAME}_mongo
     image: mongo:7.0.2
     command: mongod --oplogSize 128 --replSet rs0 --storageEngine=wiredTiger --bind_ip_all --port 27017

@@ -1,5 +1,6 @@
 services:
   mysql:
+    restart: unless-stopped
     extends:
       file: ${SERVICE_MYSQL_COMPOSE}
       service: mysql

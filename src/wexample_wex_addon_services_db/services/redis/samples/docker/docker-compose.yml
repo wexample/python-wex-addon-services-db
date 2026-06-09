@@ -1,5 +1,6 @@
 services:
   redis:
+    restart: unless-stopped
     extends:
       file: ${SERVICE_REDIS_COMPOSE}
       service: redis

@@ -1,5 +1,6 @@
 services:
   elasticsearch:
+    restart: unless-stopped
     container_name: ${APP_PROJECT_NAME}_elasticsearch
     image: elasticsearch:9.1.4
     environment:
