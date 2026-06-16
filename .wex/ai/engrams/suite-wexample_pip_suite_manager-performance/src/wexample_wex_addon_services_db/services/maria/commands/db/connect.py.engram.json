@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/maria/commands/db/connect.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:26:22+00:00",
+  "last_rev": "75078e95c057c8abd8020e1402a1b094044b8383",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "replaced keyword args with positional args in mysql__db__connect delegation call",
+  "in_progress": null
+}

@@ -32,4 +32,4 @@ def maria__db__connect(
     context: ExecutionContext,
     service: AppService,
 ) -> str:
-    return mysql__db__connect(context=context, service=service)
+    return mysql__db__connect(context, service)
