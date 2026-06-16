@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/mysql/commands/db/dump.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:43:56+00:00",
+  "last_rev": "4b7780798f15786da8c1c01582aa03a2f38ac295",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "replace capture_output=True with stdout=DEVNULL, stderr=PIPE to skip unused stdout pipe in dump command",
+  "in_progress": null
+}

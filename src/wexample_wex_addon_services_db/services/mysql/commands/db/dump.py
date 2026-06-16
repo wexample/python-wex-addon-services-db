@@ -67,7 +67,8 @@ def mysql__db__dump(
             "-c",
             f"mysqldump --defaults-extra-file=/tmp/mysql.cnf {db_name} > /var/www/dumps/{sql_file}",
         ],
-        capture_output=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
         text=True,
     )
 
