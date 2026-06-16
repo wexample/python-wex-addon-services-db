@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/mongo/commands/db/exec.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:36:26+00:00",
+  "last_rev": "d7edf71e8685aa01f6b83a6171c842725c1647a9",
+  "last_decision": "skip",
+  "kinds": [],
+  "notes": "one-shot CLI handler, no loops or repeated lookups; deferred import already in place; nothing to hoist or cache",
+  "in_progress": null
+}
