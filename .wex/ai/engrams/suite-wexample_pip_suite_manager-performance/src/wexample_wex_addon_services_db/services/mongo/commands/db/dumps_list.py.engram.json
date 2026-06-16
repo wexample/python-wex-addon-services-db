@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/mongo/commands/db/dumps_list.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:35:49+00:00",
+  "last_rev": "92b36d940f5248ba8bf0e8c0f5fc3503d3d9b550",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "replaced for-loop+append with list comprehension in mongo__db__dumps_list",
+  "in_progress": null
+}

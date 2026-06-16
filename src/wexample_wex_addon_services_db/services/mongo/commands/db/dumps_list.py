@@ -46,9 +46,8 @@ def mongo__db__dumps_list(
     if not dumps_dir.exists():
         return []
 
-    results: list[str] = []
-    for path in sorted(dumps_dir.iterdir()):
-        if path.is_dir() or path.suffix == ".zip":
-            results.append(str(path))
-
-    return results
+    return [
+        str(path)
+        for path in sorted(dumps_dir.iterdir())
+        if path.is_dir() or path.suffix == ".zip"
+    ]
