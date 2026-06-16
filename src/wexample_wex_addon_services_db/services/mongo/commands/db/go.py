@@ -34,8 +34,7 @@ def mongo__db__go(
         InteractiveShellCommandResponse,
     )
 
-    runtime = service.app_workdir.get_runtime_config()
-    app_project_name = runtime.search("app.project_name").get_str()
+    app_project_name = service.app_workdir.get_runtime_config().search("app.project_name").get_str()
     container_name = f"{app_project_name}_{service.name}"
 
     return InteractiveShellCommandResponse(

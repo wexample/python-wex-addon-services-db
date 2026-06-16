@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/mongo/commands/db/go.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:37:05+00:00",
+  "last_rev": "4b514f8de151620d2c373998f981d4bf9e11e646",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "inlined single-use `runtime` temp var to eliminate STORE_FAST/LOAD_FAST pair",
+  "in_progress": null
+}
