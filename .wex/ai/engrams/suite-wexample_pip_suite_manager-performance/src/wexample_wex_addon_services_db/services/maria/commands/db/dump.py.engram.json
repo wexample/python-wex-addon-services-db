@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/maria/commands/db/dump.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:28:05+00:00",
+  "last_rev": "247b362b8d08ff9ce440397007afbd03aa2c0bd3",
+  "last_decision": "skip",
+  "kinds": [],
+  "notes": "pure one-line delegate to mysql__db__dump; subprocess dominates cost, no intra-method hot path exists",
+  "in_progress": null
+}
