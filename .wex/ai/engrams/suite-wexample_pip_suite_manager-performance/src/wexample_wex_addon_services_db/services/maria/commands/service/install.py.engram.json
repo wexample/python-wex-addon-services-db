@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/maria/commands/service/install.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:30:37+00:00",
+  "last_rev": "a6f16cb6db99cf609a23ebc0b43eb02cdcc8dede",
+  "last_decision": "skip",
+  "kinds": [],
+  "notes": "single-statement delegation wrapper with no loops, repeated subexpressions, or invariants to hoist; already optimal",
+  "in_progress": null
+}
