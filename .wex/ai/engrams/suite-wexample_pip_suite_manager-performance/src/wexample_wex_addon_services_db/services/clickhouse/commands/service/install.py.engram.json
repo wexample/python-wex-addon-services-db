@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/clickhouse/commands/service/install.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:22:34+00:00",
+  "last_rev": "5aa3d6ef4c2e7ef0ebd20463d1c4a77ccfe5787d",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "hoisted service.name and repeated f\"service.{name}.\" prefix out of set_by_path hot path",
+  "in_progress": null
+}

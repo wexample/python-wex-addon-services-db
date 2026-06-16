@@ -32,21 +32,23 @@ def clickhouse__service__install(
 ) -> None:
     from wexample_helpers.helpers.string import string_random_token
 
+    svc_name = service.name
     app_name = service.app_workdir.get_config().search("global.name").get_str()
     config_file = service.app_workdir.get_config_file()
     config = config_file.read_config()
+    prefix = f"service.{svc_name}."
 
     password = (
-        config.search(f"service.{service.name}.password").get_str_or_none()
+        config.search(f"{prefix}password").get_str_or_none()
         or string_random_token()
     )
 
-    config.set_by_path(f"service.{service.name}.host", f"{app_name}_{service.name}")
-    config.set_by_path(f"service.{service.name}.name", app_name)
-    config.set_by_path(f"service.{service.name}.password", password)
-    config.set_by_path(f"service.{service.name}.port_http", 8123)
-    config.set_by_path(f"service.{service.name}.port_native", 9000)
-    config.set_by_path(f"service.{service.name}.user", "default")
+    config.set_by_path(f"{prefix}host", f"{app_name}_{svc_name}")
+    config.set_by_path(f"{prefix}name", app_name)
+    config.set_by_path(f"{prefix}password", password)
+    config.set_by_path(f"{prefix}port_http", 8123)
+    config.set_by_path(f"{prefix}port_native", 9000)
+    config.set_by_path(f"{prefix}user", "default")
 
     config_file.write_config(config)
     service.app_workdir.get_runtime_config(rebuild=True)
