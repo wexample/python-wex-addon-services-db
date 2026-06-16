@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/postgres/commands/db/exec.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:58:35+00:00",
+  "last_rev": "db6039cac1235c8369a66b5c7e443bbc1632b219",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "hoisted service.name and service config key prefix out of repeated f-string constructions",
+  "in_progress": null
+}
