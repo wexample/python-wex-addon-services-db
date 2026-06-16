@@ -32,15 +32,19 @@ def redis__service__install(
 ) -> None:
     from wexample_helpers.helpers.string import string_random_token
 
-    app_name = service.app_workdir.get_config().search("global.name").get_str()
-    config_file = service.app_workdir.get_config_file()
+    app_workdir = service.app_workdir
+    svc_name = service.name
+    svc_prefix = f"service.{svc_name}"
+
+    app_name = app_workdir.get_config().search("global.name").get_str()
+    config_file = app_workdir.get_config_file()
     config = config_file.read_config()
 
-    config.set_by_path(f"service.{service.name}.host", f"{app_name}_{service.name}")
-    config.set_by_path(f"service.{service.name}.password", string_random_token())
-    config.set_by_path(f"service.{service.name}.port", 6379)
+    config.set_by_path(f"{svc_prefix}.host", f"{app_name}_{svc_name}")
+    config.set_by_path(f"{svc_prefix}.password", string_random_token())
+    config.set_by_path(f"{svc_prefix}.port", 6379)
 
     config_file.write_config(config)
-    service.app_workdir.get_runtime_config(rebuild=True)
+    app_workdir.get_runtime_config(rebuild=True)
 
     context.io.log(f"Configured redis service for app '{app_name}'")
