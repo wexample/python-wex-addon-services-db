@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/mysql/commands/db/connect.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:42:13+00:00",
+  "last_rev": "54a79df7c00c42ce6f54f84eb5447f261174b0db",
+  "last_decision": "skip",
+  "kinds": [],
+  "notes": "single-statement stub returning a string literal; no hot path, loops, or repeated computations to optimize",
+  "in_progress": null
+}
