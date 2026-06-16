@@ -51,7 +51,8 @@ def elasticsearch__service__ready(
             "-sf",
             "http://localhost:9200/_cluster/health",
         ],
-        capture_output=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
     )
 
     return BooleanResponse(kernel=context.kernel, content=result.returncode == 0)
