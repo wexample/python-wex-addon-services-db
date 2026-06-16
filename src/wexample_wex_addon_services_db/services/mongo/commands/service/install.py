@@ -30,15 +30,18 @@ def mongo__service__install(
     context: ExecutionContext,
     service: AppService,
 ) -> None:
-    app_name = service.app_workdir.get_config().search("global.name").get_str()
-    config_file = service.app_workdir.get_config_file()
+    app_workdir = service.app_workdir
+    service_name = service.name
+    app_name = app_workdir.get_config().search("global.name").get_str()
+    config_file = app_workdir.get_config_file()
     config = config_file.read_config()
 
-    config.set_by_path(f"service.{service.name}.host", f"{app_name}_{service.name}")
-    config.set_by_path(f"service.{service.name}.name", app_name)
-    config.set_by_path(f"service.{service.name}.port", 27017)
+    service_prefix = f"service.{service_name}"
+    config.set_by_path(f"{service_prefix}.host", f"{app_name}_{service_name}")
+    config.set_by_path(f"{service_prefix}.name", app_name)
+    config.set_by_path(f"{service_prefix}.port", 27017)
 
     config_file.write_config(config)
-    service.app_workdir.get_runtime_config(rebuild=True)
+    app_workdir.get_runtime_config(rebuild=True)
 
     context.io.log(f"Configured mongo service for app '{app_name}'")

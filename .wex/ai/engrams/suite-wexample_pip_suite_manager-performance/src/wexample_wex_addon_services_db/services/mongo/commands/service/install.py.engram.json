@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/mongo/commands/service/install.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:38:18+00:00",
+  "last_rev": "81adf59444a4fdd1706b8075050bb5d3e3e87cde",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "hoisted service.app_workdir, service.name, and service_prefix out of repeated-access sites",
+  "in_progress": null
+}
