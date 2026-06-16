@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/neo4j/commands/service/ready.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:50:31+00:00",
+  "last_rev": "aafcff358900bd23cd105a3c4128fd7629bb0f2f",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "replace capture_output=True with DEVNULL to avoid buffering unused subprocess output",
+  "in_progress": null
+}

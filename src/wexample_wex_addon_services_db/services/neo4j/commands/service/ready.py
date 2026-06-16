@@ -43,7 +43,8 @@ def neo4j__service__ready(
 
     result = subprocess.run(
         ["docker", "exec", container_name, "neo4j", "status"],
-        capture_output=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
     )
 
     return BooleanResponse(kernel=context.kernel, content=result.returncode == 0)
