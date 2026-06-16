@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import subprocess
 from typing import TYPE_CHECKING
 
 from wexample_cli.const.tags import AudienceTag, EffectTag, ScopeTag
@@ -48,22 +49,22 @@ def sqlserver__db__restore(
     file_name: str,
     database: str | None = None,
 ) -> None:
-    import subprocess
-
     from wexample_wex_addon_services_db.services.sqlserver.helpers.sqlcmd import (
         build_sqlcmd_command,
     )
 
+    svc_name = service.name
     runtime = service.app_workdir.get_runtime_config()
     app_project_name = runtime.search("app.project_name").get_str()
-    container_name = f"{app_project_name}_{service.name}"
+    container_name = f"{app_project_name}_{svc_name}"
     db_name = (
         database
         or runtime.search("db.main").get_str_or_none()
         or runtime.search("app.name").get_str()
     )
-    user = runtime.search(f"service.{service.name}.user").get_str_or_default("sa")
-    password = runtime.search(f"service.{service.name}.password").get_str_or_default("")
+    svc_prefix = f"service.{svc_name}"
+    user = runtime.search(f"{svc_prefix}.user").get_str_or_default("sa")
+    password = runtime.search(f"{svc_prefix}.password").get_str_or_default("")
 
     query = (
         f"USE master; ALTER DATABASE [{db_name}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; "
