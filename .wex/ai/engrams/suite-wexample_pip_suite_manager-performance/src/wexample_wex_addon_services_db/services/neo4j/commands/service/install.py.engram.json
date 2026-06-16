@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/neo4j/commands/service/install.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:49:56+00:00",
+  "last_rev": "8d96396c07be3d815bf1368e4282c4771039e593",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "cached service.app_workdir and service.name locals, eliminating 4 redundant attribute lookups",
+  "in_progress": null
+}
