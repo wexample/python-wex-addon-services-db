@@ -2,6 +2,15 @@ from __future__ import annotations
 
 import shlex
 
+# Pre-joined at import time — avoids rebuilding and re-joining the identical
+# four-line shell header on every call to build_sqlcmd_command.
+_SQLCMD_SCRIPT_PREFIX: str = "; ".join((
+    'SQLCMD_BIN="/opt/mssql-tools18/bin/sqlcmd"',
+    'if [ ! -x "$SQLCMD_BIN" ]; then SQLCMD_BIN="/opt/mssql-tools/bin/sqlcmd"; fi',
+    'if [ ! -x "$SQLCMD_BIN" ]; then SQLCMD_BIN="$(command -v sqlcmd)"; fi',
+    '[ -n "$SQLCMD_BIN" ] || { echo "sqlcmd not found" >&2; exit 127; }',
+))
+
 
 def build_sqlcmd_command(
     *,
@@ -12,13 +21,6 @@ def build_sqlcmd_command(
     query: str | None = None,
     interactive: bool = False,
 ) -> list[str]:
-    script_parts = [
-        'SQLCMD_BIN="/opt/mssql-tools18/bin/sqlcmd"',
-        'if [ ! -x "$SQLCMD_BIN" ]; then SQLCMD_BIN="/opt/mssql-tools/bin/sqlcmd"; fi',
-        'if [ ! -x "$SQLCMD_BIN" ]; then SQLCMD_BIN="$(command -v sqlcmd)"; fi',
-        '[ -n "$SQLCMD_BIN" ] || { echo "sqlcmd not found" >&2; exit 127; }',
-    ]
-
     command_parts = [
         'exec "$SQLCMD_BIN"',
         "-S localhost",
@@ -35,10 +37,10 @@ def build_sqlcmd_command(
         if query is not None:
             command_parts.append(f"-Q {shlex.quote(f'SET NOCOUNT ON; {query}')}")
 
-    script_parts.append(" ".join(command_parts))
+    inline_script = _SQLCMD_SCRIPT_PREFIX + "; " + " ".join(command_parts)
 
     command = ["docker", "exec", "-e", f"SQLCMDPASSWORD={password}"]
     if interactive:
         command.append("-ti")
-    command.extend([container_name, "sh", "-lc", "; ".join(script_parts)])
+    command.extend([container_name, "sh", "-lc", inline_script])
     return command

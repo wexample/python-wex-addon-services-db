@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/sqlserver/helpers/sqlcmd.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T10:12:57+00:00",
+  "last_rev": "553c2281b9b57e2e88a8ee3ea76b41ec244c7508",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "hoisted constant 4-line shell script header into module-level pre-joined string, eliminating per-call list alloc, 4 appends, and join",
+  "in_progress": null
+}
