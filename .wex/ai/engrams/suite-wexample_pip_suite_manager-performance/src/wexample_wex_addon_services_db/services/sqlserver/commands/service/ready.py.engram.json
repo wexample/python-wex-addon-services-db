@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/sqlserver/commands/service/ready.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T10:11:58+00:00",
+  "last_rev": "025d2f51c6e5c45a859ff1c5f93667b9573d61dc",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "hoisted service.name into local var to eliminate 2 repeated attribute lookups",
+  "in_progress": null
+}

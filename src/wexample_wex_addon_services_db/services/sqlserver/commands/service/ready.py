@@ -41,11 +41,12 @@ def sqlserver__service__ready(
         build_sqlcmd_command,
     )
 
+    service_name = service.name
     runtime = service.app_workdir.get_runtime_config()
     app_project_name = runtime.search("app.project_name").get_str()
-    container_name = f"{app_project_name}_{service.name}"
-    user = runtime.search(f"service.{service.name}.user").get_str_or_default("sa")
-    password = runtime.search(f"service.{service.name}.password").get_str_or_default("")
+    container_name = f"{app_project_name}_{service_name}"
+    user = runtime.search(f"service.{service_name}.user").get_str_or_default("sa")
+    password = runtime.search(f"service.{service_name}.password").get_str_or_default("")
 
     result = subprocess.run(
         build_sqlcmd_command(
