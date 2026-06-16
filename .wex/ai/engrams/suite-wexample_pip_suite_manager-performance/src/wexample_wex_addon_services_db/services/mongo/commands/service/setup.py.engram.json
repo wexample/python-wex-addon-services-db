@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/mongo/commands/service/setup.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:39:57+00:00",
+  "last_rev": "d04511584e7115a29e6ad9eae03e701817c0d23c",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "merged double stat syscall (exists + stat) into single stat with OSError guard, saving one syscall on the steady-state path",
+  "in_progress": null
+}

@@ -34,7 +34,11 @@ def mongo__service__setup(
     import subprocess
 
     keyfile_path = service.app_workdir.get_path() / "mongo-keyfile"
-    if not keyfile_path.exists() or keyfile_path.stat().st_size == 0:
-        key = subprocess.check_output(["openssl", "rand", "-base64", "756"])
-        keyfile_path.write_bytes(key.replace(b"\n", b""))
-        context.io.log("Generated mongo-keyfile")
+    try:
+        if keyfile_path.stat().st_size > 0:
+            return
+    except OSError:
+        pass
+    key = subprocess.check_output(["openssl", "rand", "-base64", "756"])
+    keyfile_path.write_bytes(key.replace(b"\n", b""))
+    context.io.log("Generated mongo-keyfile")
