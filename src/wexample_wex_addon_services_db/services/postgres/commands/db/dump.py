@@ -47,13 +47,14 @@ def postgres__db__dump(
     runtime = service.app_workdir.get_runtime_config()
     app_project_name = runtime.search("app.project_name").get_str()
     container_name = f"{app_project_name}_{service.name}"
+    service_prefix = f"service.{service.name}"
     db_name = (
-        runtime.search(f"service.{service.name}.name").get_str_or_none()
+        runtime.search(f"{service_prefix}.name").get_str_or_none()
         or runtime.search("db.main").get_str_or_none()
         or runtime.search("app.name").get_str()
     )
-    user = runtime.search(f"service.{service.name}.user").get_str_or_default("postgres")
-    password = runtime.search(f"service.{service.name}.password").get_str_or_default("")
+    user = runtime.search(f"{service_prefix}.user").get_str_or_default("postgres")
+    password = runtime.search(f"{service_prefix}.password").get_str_or_default("")
 
     sql_file = f"{file_name}.sql"
     dumps_dir = (

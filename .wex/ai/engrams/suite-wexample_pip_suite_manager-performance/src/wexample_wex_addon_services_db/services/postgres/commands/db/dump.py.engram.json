@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/postgres/commands/db/dump.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:55:25+00:00",
+  "last_rev": "d763119c8908c97a7ecb3a8905f8dfcefe4dae7b",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "hoisted repeated `f\"service.{service.name}\"` prefix into local variable to avoid triple attribute lookup and f-string reconstruction",
+  "in_progress": null
+}
