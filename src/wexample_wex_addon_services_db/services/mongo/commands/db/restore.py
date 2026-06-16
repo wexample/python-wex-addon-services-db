@@ -52,9 +52,11 @@ def mongo__db__restore(
 
     from wexample_app.const.globals import WORKDIR_SETUP_DIR
 
-    runtime = service.app_workdir.get_runtime_config()
+    workdir = service.app_workdir
+    svc_name = service.name
+    runtime = workdir.get_runtime_config()
     app_project_name = runtime.search("app.project_name").get_str()
-    container_name = f"{app_project_name}_{service.name}"
+    container_name = f"{app_project_name}_{svc_name}"
 
     result = subprocess.run(
         [
@@ -73,9 +75,9 @@ def mongo__db__restore(
         raise RuntimeError(f"mongorestore failed:\n{result.stderr}")
 
     return str(
-        service.app_workdir.get_path()
+        workdir.get_path()
         / WORKDIR_SETUP_DIR
-        / service.name
+        / svc_name
         / "dumps"
         / file_name
     )

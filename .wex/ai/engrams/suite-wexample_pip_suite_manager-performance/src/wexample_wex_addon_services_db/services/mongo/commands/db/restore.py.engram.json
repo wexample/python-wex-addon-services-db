@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/mongo/commands/db/restore.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:37:38+00:00",
+  "last_rev": "007e1f7be917494e11e8e4417c1d4e5d35350065",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "hoisted repeated service.app_workdir and service.name attribute lookups into local variables workdir/svc_name",
+  "in_progress": null
+}
