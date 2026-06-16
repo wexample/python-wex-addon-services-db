@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/neo4j/app_service.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:49:12+00:00",
+  "last_rev": "9bb09621c6ac3dc3bae34dc3869c8db4eaff6da3",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "hoisted _NEO4J_MODE dict and _NEO4J_DIRS tuple to module level; replaced 3 repeated child dicts with list comprehension",
+  "in_progress": null
+}
