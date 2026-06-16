@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/maria/commands/db/destroy.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:27:12+00:00",
+  "last_rev": "a872b424867144afb8f7dbd9313f7c9697739a11",
+  "last_decision": "skip",
+  "kinds": [],
+  "notes": "pure one-line delegation wrapper — no loops, lookups, or hot-path logic to optimize",
+  "in_progress": null
+}
