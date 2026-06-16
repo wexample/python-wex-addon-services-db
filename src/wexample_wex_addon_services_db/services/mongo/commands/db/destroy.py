@@ -60,37 +60,18 @@ def mongo__db__destroy(
         or runtime.search("app.name").get_str()
     )
 
-    drop_result = subprocess.run(
-        [
-            "docker",
-            "exec",
-            container_name,
-            "mongosh",
-            "--quiet",
-            "--eval",
-            f'db.getSiblingDB("{db_name}").dropDatabase().ok',
-        ],
-        capture_output=True,
-        text=True,
-    )
-    if drop_result.returncode != 0:
-        raise RuntimeError(f"mongo db/destroy failed:\n{drop_result.stderr}")
+    _mongosh = ("docker", "exec", container_name, "mongosh", "--quiet", "--eval")
 
     if recreate:
-        recreate_result = subprocess.run(
-            [
-                "docker",
-                "exec",
-                container_name,
-                "mongosh",
-                "--quiet",
-                "--eval",
-                f'db = db.getSiblingDB("{db_name}"); db.createCollection("__wex_init")',
-            ],
-            capture_output=True,
-            text=True,
+        eval_js = (
+            f'db.getSiblingDB("{db_name}").dropDatabase();'
+            f' db.getSiblingDB("{db_name}").createCollection("__wex_init")'
         )
-        if recreate_result.returncode != 0:
-            raise RuntimeError(f"mongo db/recreate failed:\n{recreate_result.stderr}")
+    else:
+        eval_js = f'db.getSiblingDB("{db_name}").dropDatabase()'
+
+    result = subprocess.run([*_mongosh, eval_js], capture_output=True, text=True)
+    if result.returncode != 0:
+        raise RuntimeError(f"mongo db/destroy failed:\n{result.stderr}")
 
     context.io.log(f'Mongo database "{db_name}" reset')

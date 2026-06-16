@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/mongo/commands/db/destroy.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:34:20+00:00",
+  "last_rev": "b921bfb820ef70f25d7b25108e959f39c540d289",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "merged two subprocess/mongosh spawns into one, eliminating docker exec + mongosh startup overhead on recreate=True (default) path",
+  "in_progress": null
+}
