@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/maria/commands/db/dumps_list.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:28:39+00:00",
+  "last_rev": "c386af81b25b0b9bef809216e12c8d2c78d305d8",
+  "last_decision": "skip",
+  "kinds": [],
+  "notes": "pure delegation wrapper; single-line body, no computation, no hot path to optimize",
+  "in_progress": null
+}
