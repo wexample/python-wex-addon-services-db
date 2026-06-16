@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/sqlserver/commands/db/go.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T10:07:06+00:00",
+  "last_rev": "b8c0d47213c96d8cd24df7c5b47ac81f0397a91e",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "cached service.name into local var to eliminate 2 redundant attribute lookups",
+  "in_progress": null
+}
