@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/postgres/commands/db/restore.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:59:39+00:00",
+  "last_rev": "11e8a9eaa834454c4f1de3c38048784a4ed9665b",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "hoisted service.name (4→1) and f\"service.{svc_name}\" prefix (3→1) into locals svc_name/svc_key",
+  "in_progress": null
+}
