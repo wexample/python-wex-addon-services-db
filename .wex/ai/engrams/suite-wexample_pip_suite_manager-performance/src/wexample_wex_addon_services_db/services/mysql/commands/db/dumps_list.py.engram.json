@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/mysql/commands/db/dumps_list.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:45:05+00:00",
+  "last_rev": "d8487436f3d4d5971e9e420862dab0f9cf222ade",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "hoisted WORKDIR_SETUP_DIR import to module level, replaced glob.glob+extend loop with Path.glob generator into sorted()",
+  "in_progress": null
+}

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from wexample_app.const.globals import WORKDIR_SETUP_DIR
 from wexample_cli.const.tags import AudienceTag, EffectTag, ScopeTag
 from wexample_cli.decorator.command import command
 from wexample_cli.decorator.option import option
@@ -38,16 +39,12 @@ def mysql__db__dumps_list(
     service: AppService,
     database: str | None = None,
 ) -> list[str]:
-    import glob
-
-    from wexample_app.const.globals import WORKDIR_SETUP_DIR
-
     dumps_dir = (
         service.app_workdir.get_path() / WORKDIR_SETUP_DIR / service.name / "dumps"
     )
 
-    dump_files = []
-    for pattern in ["*.sql", "*.zip"]:
-        dump_files.extend(glob.glob(str(dumps_dir / pattern)))
-
-    return sorted(dump_files)
+    return sorted(
+        str(p)
+        for pattern in ("*.sql", "*.zip")
+        for p in dumps_dir.glob(pattern)
+    )
