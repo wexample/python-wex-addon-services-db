@@ -33,14 +33,17 @@ def postgres__config__runtime(
     from wexample_config.config_value.nested_config_value import NestedConfigValue
     from wexample_helpers.helpers.dict import dict_merge
 
-    config = service.app_workdir.get_config()
-    db_name = config.search(f"service.{service.name}.name").get_str_or_default(
-        service.name
+    app_workdir = service.app_workdir
+    service_name = service.name
+
+    config = app_workdir.get_config()
+    db_name = config.search(f"service.{service_name}.name").get_str_or_default(
+        service_name
     )
 
-    base = service.app_workdir.build_runtime_config_value().to_dict()
+    base = app_workdir.build_runtime_config_value().to_dict()
     merged = dict_merge(base, {"db": {"main": db_name}})
-    service.app_workdir.get_runtime_config_file().write_config(
+    app_workdir.get_runtime_config_file().write_config(
         NestedConfigValue(raw=merged)
     )
 
