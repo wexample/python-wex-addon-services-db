@@ -32,17 +32,19 @@ def sqlserver__service__install(
 ) -> None:
     from wexample_helpers.helpers.string import string_random_token
 
-    app_name = service.app_workdir.get_config().search("global.name").get_str()
-    config_file = service.app_workdir.get_config_file()
+    app_workdir = service.app_workdir
+    app_name = app_workdir.get_config().search("global.name").get_str()
+    config_file = app_workdir.get_config_file()
     config = config_file.read_config()
 
-    config.set_by_path(f"service.{service.name}.host", f"{app_name}_{service.name}")
-    config.set_by_path(f"service.{service.name}.name", app_name)
-    config.set_by_path(f"service.{service.name}.password", string_random_token())
-    config.set_by_path(f"service.{service.name}.port", 1433)
-    config.set_by_path(f"service.{service.name}.user", "sa")
+    prefix = f"service.{service.name}"
+    config.set_by_path(f"{prefix}.host", f"{app_name}_{service.name}")
+    config.set_by_path(f"{prefix}.name", app_name)
+    config.set_by_path(f"{prefix}.password", string_random_token())
+    config.set_by_path(f"{prefix}.port", 1433)
+    config.set_by_path(f"{prefix}.user", "sa")
 
     config_file.write_config(config)
-    service.app_workdir.get_runtime_config(rebuild=True)
+    app_workdir.get_runtime_config(rebuild=True)
 
     context.io.log(f"Configured sqlserver service for app '{app_name}'")
