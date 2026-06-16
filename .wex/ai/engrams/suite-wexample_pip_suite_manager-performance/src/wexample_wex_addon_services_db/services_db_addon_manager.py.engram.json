@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services_db_addon_manager.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T10:13:22+00:00",
+  "last_rev": "9d8f4e11144d5936241cbc3afa805fa50625164b",
+  "last_decision": "skip",
+  "kinds": [],
+  "notes": "pure boilerplate stub — single lazy-import classmethod, no hot path, no optimization surface",
+  "in_progress": null
+}
