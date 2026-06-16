@@ -30,14 +30,18 @@ def elasticsearch__service__install(
     context: ExecutionContext,
     service: AppService,
 ) -> None:
-    app_name = service.app_workdir.get_config().search("global.name").get_str()
-    config_file = service.app_workdir.get_config_file()
+    app_workdir = service.app_workdir
+    service_name = service.name
+    service_key = f"service.{service_name}"
+
+    app_name = app_workdir.get_config().search("global.name").get_str()
+    config_file = app_workdir.get_config_file()
     config = config_file.read_config()
 
-    config.set_by_path(f"service.{service.name}.host", f"{app_name}_{service.name}")
-    config.set_by_path(f"service.{service.name}.port", 9200)
+    config.set_by_path(f"{service_key}.host", f"{app_name}_{service_name}")
+    config.set_by_path(f"{service_key}.port", 9200)
 
     config_file.write_config(config)
-    service.app_workdir.get_runtime_config(rebuild=True)
+    app_workdir.get_runtime_config(rebuild=True)
 
     context.io.log(f"Configured elasticsearch service for app '{app_name}'")

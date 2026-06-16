@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/elasticsearch/commands/service/install.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:24:51+00:00",
+  "last_rev": "726ade9d7e54e36da658c23d9f1951740bee36e9",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "cached service.app_workdir, service.name, and service key prefix to eliminate repeated attribute lookups",
+  "in_progress": null
+}
