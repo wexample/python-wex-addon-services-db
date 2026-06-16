@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/mysql/commands/config/runtime.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:41:42+00:00",
+  "last_rev": "46c1ae57d801fee6c9ed68a966cb23782cb0459e",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "hoisted repeated service-prefix f-string and os.linesep attribute lookups into locals",
+  "in_progress": null
+}

@@ -42,17 +42,17 @@ def mysql__config__runtime(
 
     # Read service credentials from config.yml
     config = app_workdir.get_config()
-    user = config.search(f"service.{service_name}.user").get_str_or_default("root")
-    password = config.search(f"service.{service_name}.password").get_str_or_default("")
-    db_name = config.search(f"service.{service_name}.name").get_str_or_default(
-        service_name
-    )
+    svc_prefix = f"service.{service_name}."
+    user = config.search(f"{svc_prefix}user").get_str_or_default("root")
+    password = config.search(f"{svc_prefix}password").get_str_or_default("")
+    db_name = config.search(f"{svc_prefix}name").get_str_or_default(service_name)
 
+    nl = os.linesep
     cnf_path = app_workdir.get_local_dir_path() / MYSQL_CONF_FILE
     cnf_path.write_text(
-        f"[client]{os.linesep}"
-        f'user = "{user}"{os.linesep}'
-        f'password = "{password}"{os.linesep}'
+        f"[client]{nl}"
+        f'user = "{user}"{nl}'
+        f'password = "{password}"{nl}'
     )
     cnf_path.chmod(0o600)
 
