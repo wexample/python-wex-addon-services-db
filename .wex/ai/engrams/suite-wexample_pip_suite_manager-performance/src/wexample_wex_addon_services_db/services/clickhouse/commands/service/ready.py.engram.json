@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/clickhouse/commands/service/ready.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:23:34+00:00",
+  "last_rev": "09bedb9e4123071d5cf26a0c12385c10d485a340",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "hoisted stdlib `import subprocess` to module level, eliminating per-call sys.modules lookup overhead",
+  "in_progress": null
+}
