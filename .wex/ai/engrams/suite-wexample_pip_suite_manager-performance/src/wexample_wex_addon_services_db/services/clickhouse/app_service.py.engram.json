@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/clickhouse/app_service.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:22:05+00:00",
+  "last_rev": "668bcab600fa01943567c64dc40d868996596e47",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "hoisted WORKDIR_SETUP_DIR and DiskItemType imports out of get_workdir_contribution to module level",
+  "in_progress": null
+}
