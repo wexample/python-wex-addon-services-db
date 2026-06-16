@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/postgres/commands/db/dumps_list.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:57:56+00:00",
+  "last_rev": "d98a5b685973fdb8320e02f110d4d28954833a9d",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "replaced import glob + str-conversion loop with Path.glob() nested generator expression",
+  "in_progress": null
+}
