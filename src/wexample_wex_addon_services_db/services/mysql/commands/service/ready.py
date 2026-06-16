@@ -37,12 +37,13 @@ def mysql__service__ready(
 
     from wexample_app.response.boolean_response import BooleanResponse
 
+    svc_name = service.name
     runtime = service.app_workdir.get_runtime_config()
     app_project_name = runtime.search("app.project_name").get_str()
-    container_name = f"{app_project_name}_{service.name}"
+    container_name = f"{app_project_name}_{svc_name}"
 
-    user = runtime.search(f"service.{service.name}.user").get_str_or_default("root")
-    password = runtime.search(f"service.{service.name}.password").get_str_or_default("")
+    user = runtime.search(f"service.{svc_name}.user").get_str_or_default("root")
+    password = runtime.search(f"service.{svc_name}.password").get_str_or_default("")
 
     cmd = [
         "docker",
