@@ -63,22 +63,23 @@ def sqlserver__db__destroy(
         or runtime.search("db.main").get_str_or_none()
         or runtime.search("app.name").get_str()
     )
-    user = runtime.search(f"service.{service.name}.user").get_str_or_default("sa")
-    password = runtime.search(f"service.{service.name}.password").get_str_or_default("")
+    svc_prefix = f"service.{service.name}"
+    user = runtime.search(f"{svc_prefix}.user").get_str_or_default("sa")
+    password = runtime.search(f"{svc_prefix}.password").get_str_or_default("")
 
+    base_cmd_kwargs = {
+        "container_name": container_name,
+        "user": user,
+        "password": password,
+        "database": "master",
+    }
     drop_query = (
         f"IF DB_ID(N'{db_name}') IS NOT NULL BEGIN "
         f"ALTER DATABASE [{db_name}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; "
         f"DROP DATABASE [{db_name}]; END"
     )
     drop_result = subprocess.run(
-        build_sqlcmd_command(
-            container_name=container_name,
-            user=user,
-            password=password,
-            database="master",
-            query=drop_query,
-        ),
+        build_sqlcmd_command(**base_cmd_kwargs, query=drop_query),
         capture_output=True,
         text=True,
     )
@@ -87,13 +88,7 @@ def sqlserver__db__destroy(
 
     if recreate:
         create_result = subprocess.run(
-            build_sqlcmd_command(
-                container_name=container_name,
-                user=user,
-                password=password,
-                database="master",
-                query=f"CREATE DATABASE [{db_name}]",
-            ),
+            build_sqlcmd_command(**base_cmd_kwargs, query=f"CREATE DATABASE [{db_name}]"),
             capture_output=True,
             text=True,
         )

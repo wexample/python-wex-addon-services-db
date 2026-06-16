@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/sqlserver/commands/db/destroy.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T10:04:11+00:00",
+  "last_rev": "904d3fb6326f8387656a0d57a58e6f4238c23bd7",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "extracted svc_prefix and base_cmd_kwargs to eliminate duplicate f-string and repeated sqlcmd kwargs",
+  "in_progress": null
+}
