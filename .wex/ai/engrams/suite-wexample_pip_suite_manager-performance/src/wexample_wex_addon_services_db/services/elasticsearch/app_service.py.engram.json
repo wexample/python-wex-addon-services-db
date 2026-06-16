@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/elasticsearch/app_service.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:24:25+00:00",
+  "last_rev": "b297088869093b1d3617b8f79807939ce285cbb3",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "hoisted es_mode dict to class constant _ES_MODE to avoid per-call allocation",
+  "in_progress": null
+}

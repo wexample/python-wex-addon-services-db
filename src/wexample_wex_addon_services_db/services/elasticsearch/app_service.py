@@ -4,11 +4,11 @@ from wexample_wex_addon_app.service.app_service import AppService as BaseAppServ
 
 
 class AppService(BaseAppService):
+    # Elasticsearch container runs as uid 1000 (elasticsearch user)
+    _ES_MODE: dict = {"owner": "1000:1000", "permissions": "750", "recursive": True}
+
     def get_workdir_contribution(self, workdir) -> dict:
         from wexample_filestate.const.disk import DiskItemType
-
-        # Elasticsearch container runs as uid 1000 (elasticsearch user)
-        es_mode = {"owner": "1000:1000", "permissions": "750", "recursive": True}
 
         return {
             "children": [
@@ -21,7 +21,7 @@ class AppService(BaseAppService):
                             "name": "data",
                             "type": DiskItemType.DIRECTORY,
                             "should_exist": True,
-                            "mode": es_mode,
+                            "mode": self._ES_MODE,
                         },
                     ],
                 },
