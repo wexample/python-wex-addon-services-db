@@ -54,16 +54,17 @@ def sqlserver__db__exec(
         build_sqlcmd_command,
     )
 
+    service_name = service.name
     runtime = service.app_workdir.get_runtime_config()
     app_project_name = runtime.search("app.project_name").get_str()
-    container_name = f"{app_project_name}_{service.name}"
+    container_name = f"{app_project_name}_{service_name}"
     db_name = (
         database
         or runtime.search("db.main").get_str_or_none()
         or runtime.search("app.name").get_str()
     )
-    user = runtime.search(f"service.{service.name}.user").get_str_or_default("sa")
-    password = runtime.search(f"service.{service.name}.password").get_str_or_default("")
+    user = runtime.search(f"service.{service_name}.user").get_str_or_default("sa")
+    password = runtime.search(f"service.{service_name}.password").get_str_or_default("")
 
     return ShellCommandResponse(
         kernel=context.kernel,

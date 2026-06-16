@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/sqlserver/commands/db/exec.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T10:06:32+00:00",
+  "last_rev": "59533d91275782278a6061e0c7c4d4f7e404dfd4",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "hoisted service.name into local variable to replace 3 LOAD_ATTR with 1 LOAD_ATTR + 2 LOAD_FAST",
+  "in_progress": null
+}
