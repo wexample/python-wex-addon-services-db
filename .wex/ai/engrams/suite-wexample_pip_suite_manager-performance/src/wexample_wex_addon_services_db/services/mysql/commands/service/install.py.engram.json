@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/mysql/commands/service/install.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:47:59+00:00",
+  "last_rev": "730ba76e6b6a804c7b908dbb32da865aa5d96b70",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "hoisted service.name and common service prefix f-string out of repeated set_by_path calls",
+  "in_progress": null
+}

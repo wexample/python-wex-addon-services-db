@@ -33,14 +33,16 @@ def mysql__service__install(
     from wexample_helpers.helpers.string import string_random_token
 
     app_name = service.app_workdir.get_config().search("global.name").get_str()
+    service_name = service.name
     config_file = service.app_workdir.get_config_file()
     config = config_file.read_config()
 
-    config.set_by_path(f"service.{service.name}.host", f"{app_name}_{service.name}")
-    config.set_by_path(f"service.{service.name}.name", app_name)
-    config.set_by_path(f"service.{service.name}.password", string_random_token())
-    config.set_by_path(f"service.{service.name}.port", 3306)
-    config.set_by_path(f"service.{service.name}.user", "root")
+    service_prefix = f"service.{service_name}"
+    config.set_by_path(f"{service_prefix}.host", f"{app_name}_{service_name}")
+    config.set_by_path(f"{service_prefix}.name", app_name)
+    config.set_by_path(f"{service_prefix}.password", string_random_token())
+    config.set_by_path(f"{service_prefix}.port", 3306)
+    config.set_by_path(f"{service_prefix}.user", "root")
 
     config_file.write_config(config)
     service.app_workdir.get_runtime_config(rebuild=True)
