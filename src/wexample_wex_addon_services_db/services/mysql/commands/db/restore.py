@@ -66,7 +66,8 @@ def mysql__db__restore(
             "-c",
             f"mysql --defaults-extra-file=/tmp/mysql.cnf {db_name} < /var/www/dumps/{file_name}",
         ],
-        capture_output=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
         text=True,
     )
 

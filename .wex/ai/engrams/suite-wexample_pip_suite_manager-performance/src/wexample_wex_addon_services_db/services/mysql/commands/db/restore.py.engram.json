@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/mysql/commands/db/restore.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:47:30+00:00",
+  "last_rev": "ae1a2d51a5df78a7d24c0ce5b4d6ecd28b01b1f2",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "replaced capture_output=True with stdout=DEVNULL/stderr=PIPE to avoid buffering unused stdout",
+  "in_progress": null
+}
