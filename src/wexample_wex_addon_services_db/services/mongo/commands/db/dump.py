@@ -44,12 +44,14 @@ def mongo__db__dump(
 
     from wexample_app.const.globals import WORKDIR_SETUP_DIR
 
-    runtime = service.app_workdir.get_runtime_config()
+    app_workdir = service.app_workdir
+    service_name = service.name
+    runtime = app_workdir.get_runtime_config()
     app_project_name = runtime.search("app.project_name").get_str()
-    container_name = f"{app_project_name}_{service.name}"
+    container_name = f"{app_project_name}_{service_name}"
 
     dumps_dir = (
-        service.app_workdir.get_path() / WORKDIR_SETUP_DIR / service.name / "dumps"
+        app_workdir.get_path() / WORKDIR_SETUP_DIR / service_name / "dumps"
     )
     dumps_dir.mkdir(parents=True, exist_ok=True)
 
