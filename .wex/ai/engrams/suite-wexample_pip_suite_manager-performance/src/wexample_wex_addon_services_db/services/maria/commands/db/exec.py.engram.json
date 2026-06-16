@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/maria/commands/db/exec.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:28:56+00:00",
+  "last_rev": "9a01a8aa3808143e9da5f9098ace367bd48fda99",
+  "last_decision": "skip",
+  "kinds": [],
+  "notes": "pure one-line delegation wrapper, no hot path or computable invariants",
+  "in_progress": null
+}
