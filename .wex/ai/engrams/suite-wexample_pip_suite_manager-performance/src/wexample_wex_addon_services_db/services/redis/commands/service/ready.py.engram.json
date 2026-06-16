@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/redis/commands/service/ready.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T10:02:19+00:00",
+  "last_rev": "269ab450447f7145044a348270e5c2ce2f2c6138",
+  "last_decision": "skip",
+  "kinds": [],
+  "notes": "single-invocation subprocess check, no loops or repeated lookups; short-circuit already in place; any Python-level change would be noise vs docker exec latency",
+  "in_progress": null
+}
