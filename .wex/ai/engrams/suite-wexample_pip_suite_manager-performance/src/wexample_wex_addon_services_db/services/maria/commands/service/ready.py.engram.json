@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/maria/commands/service/ready.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:31:07+00:00",
+  "last_rev": "9657baf7f5ea4715f02b98f745cbc4ad2107f578",
+  "last_decision": "skip",
+  "kinds": [],
+  "notes": "thin one-liner delegation wrapper; `from __future__ import annotations` and TYPE_CHECKING guard already present; no hot path to optimize",
+  "in_progress": null
+}
