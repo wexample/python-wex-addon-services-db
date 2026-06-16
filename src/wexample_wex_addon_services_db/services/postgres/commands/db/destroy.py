@@ -53,10 +53,11 @@ def postgres__db__destroy(
 
     runtime = service.app_workdir.get_runtime_config()
     app_project_name = runtime.search("app.project_name").get_str()
-    container_name = f"{app_project_name}_{service.name}"
+    svc_name = service.name
+    container_name = f"{app_project_name}_{svc_name}"
     db_name = (
         database
-        or runtime.search(f"service.{service.name}.name").get_str_or_none()
+        or runtime.search(f"service.{svc_name}.name").get_str_or_none()
         or runtime.search("db.main").get_str_or_none()
         or runtime.search("app.name").get_str()
     )
@@ -65,28 +66,26 @@ def postgres__db__destroy(
     # the very db we're about to drop and postgres refuses with "cannot drop
     # the currently open database".
     fallback_database = "template1" if db_name == "postgres" else "postgres"
-    user = runtime.search(f"service.{service.name}.user").get_str_or_default("postgres")
-    password = runtime.search(f"service.{service.name}.password").get_str_or_default("")
+    user = runtime.search(f"service.{svc_name}.user").get_str_or_default("postgres")
+    password = runtime.search(f"service.{svc_name}.password").get_str_or_default("")
+
+    # Hoist the constant docker-exec prefix out of the closure so each
+    # run_psql call only appends [sql] instead of rebuilding the full list.
+    _cmd_prefix = [
+        "docker", "exec",
+        "-e", f"PGPASSWORD={password}",
+        container_name,
+        "psql",
+        "-h", "localhost",
+        "-U", user,
+        "-d", fallback_database,
+        "-c",
+    ]
 
     def run_psql(sql: str, message: str) -> None:
         context.io.log(message)
         result = subprocess.run(
-            [
-                "docker",
-                "exec",
-                "-e",
-                f"PGPASSWORD={password}",
-                container_name,
-                "psql",
-                "-h",
-                "localhost",
-                "-U",
-                user,
-                "-d",
-                fallback_database,
-                "-c",
-                sql,
-            ],
+            _cmd_prefix + [sql],
             capture_output=True,
             text=True,
         )
