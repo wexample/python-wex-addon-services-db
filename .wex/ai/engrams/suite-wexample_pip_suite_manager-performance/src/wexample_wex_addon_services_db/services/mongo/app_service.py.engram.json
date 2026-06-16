@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/mongo/app_service.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:31:48+00:00",
+  "last_rev": "e9c0366e011d7f2db9ed80d54d06c2844b7d178d",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "hoisted DiskItemType import and cached static workdir contribution dict as module-level constant",
+  "in_progress": null
+}
