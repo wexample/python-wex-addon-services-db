@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/postgres/commands/db/connect.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:53:51+00:00",
+  "last_rev": "8d31eac8e6b98948483077830696063a7ec410bb",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "hoisted repeated `f\"service.{service.name}\"` prefix out of three runtime.search f-strings into a local variable",
+  "in_progress": null
+}

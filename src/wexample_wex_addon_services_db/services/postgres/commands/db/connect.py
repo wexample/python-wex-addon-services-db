@@ -48,11 +48,12 @@ def postgres__db__connect(
     database: str | None = None,
 ) -> str:
     runtime = service.app_workdir.get_runtime_config()
-    user = runtime.search(f"service.{service.name}.user").get_str_or_default("postgres")
-    password = runtime.search(f"service.{service.name}.password").get_str_or_default("")
+    svc_prefix = f"service.{service.name}"
+    user = runtime.search(f"{svc_prefix}.user").get_str_or_default("postgres")
+    password = runtime.search(f"{svc_prefix}.password").get_str_or_default("")
     db_name = (
         database
-        or runtime.search(f"service.{service.name}.name").get_str_or_none()
+        or runtime.search(f"{svc_prefix}.name").get_str_or_none()
         or runtime.search("db.main").get_str_or_default(service.name)
     )
 
