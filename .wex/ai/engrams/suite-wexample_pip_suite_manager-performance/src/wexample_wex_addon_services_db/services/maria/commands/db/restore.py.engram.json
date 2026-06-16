@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/maria/commands/db/restore.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:29:48+00:00",
+  "last_rev": "7ae11ce66a64f227011634789ac39674a66a5a83",
+  "last_decision": "skip",
+  "kinds": [],
+  "notes": "single-call delegate with no hot path, loop, or repeated computation; annotations already deferred",
+  "in_progress": null
+}
