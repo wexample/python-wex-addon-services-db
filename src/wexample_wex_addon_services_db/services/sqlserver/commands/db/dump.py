@@ -48,29 +48,31 @@ def sqlserver__db__dump(
         build_sqlcmd_command,
     )
 
+    service_name = service.name
     runtime = service.app_workdir.get_runtime_config()
     app_project_name = runtime.search("app.project_name").get_str()
-    container_name = f"{app_project_name}_{service.name}"
+    container_name = f"{app_project_name}_{service_name}"
     db_name = (
         runtime.search("db.main").get_str_or_none()
         or runtime.search("app.name").get_str()
     )
-    user = runtime.search(f"service.{service.name}.user").get_str_or_default("sa")
-    password = runtime.search(f"service.{service.name}.password").get_str_or_default("")
+    user = runtime.search(f"service.{service_name}.user").get_str_or_default("sa")
+    password = runtime.search(f"service.{service_name}.password").get_str_or_default("")
 
     backup_file = f"{file_name}.bak"
     dumps_dir = (
-        service.app_workdir.get_path() / WORKDIR_SETUP_DIR / service.name / "dumps"
+        service.app_workdir.get_path() / WORKDIR_SETUP_DIR / service_name / "dumps"
     )
     dumps_dir.mkdir(parents=True, exist_ok=True)
 
+    container_backup_path = f"/var/opt/mssql/dumps/{backup_file}"
     result = subprocess.run(
         build_sqlcmd_command(
             container_name=container_name,
             user=user,
             password=password,
             database="master",
-            query=f"BACKUP DATABASE [{db_name}] TO DISK = '/var/opt/mssql/dumps/{backup_file}'",
+            query=f"BACKUP DATABASE [{db_name}] TO DISK = '{container_backup_path}'",
         ),
         capture_output=True,
         text=True,
@@ -87,7 +89,7 @@ def sqlserver__db__dump(
             container_name,
             "chown",
             "1000:1000",
-            f"/var/opt/mssql/dumps/{backup_file}",
+            container_backup_path,
         ],
         capture_output=True,
         text=True,
