@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_services_db/services/maria/commands/db/go.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T09:29:13+00:00",
+  "last_rev": "4d0a6f5930c0ce622af6f056eff7b4102ad42494",
+  "last_decision": "skip",
+  "kinds": [],
+  "notes": "pure single-line delegation wrapper with no hot path, loops, or repeated computations",
+  "in_progress": null
+}
