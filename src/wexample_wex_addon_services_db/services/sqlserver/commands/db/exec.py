@@ -50,7 +50,7 @@ def sqlserver__db__exec(
 ) -> AbstractResponse:
     from wexample_app.response.shell_command_response import ShellCommandResponse
 
-    from wexample_wex_addon_services_db.services.sqlserver.helpers.sqlcmd import (
+    from wexample_wex_addon_services_db.services.sqlserver.helper.sqlcmd import (
         build_sqlcmd_command,
     )
 

@@ -44,7 +44,7 @@ def sqlserver__db__dump(
 
     from wexample_app.const.globals import WORKDIR_SETUP_DIR
 
-    from wexample_wex_addon_services_db.services.sqlserver.helpers.sqlcmd import (
+    from wexample_wex_addon_services_db.services.sqlserver.helper.sqlcmd import (
         build_sqlcmd_command,
     )
 

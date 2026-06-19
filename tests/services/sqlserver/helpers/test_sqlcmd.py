@@ -2,7 +2,7 @@ from __future__ import annotations
 
 
 def test_build_sqlcmd_command_adds_database_flag() -> None:
-    from wexample_wex_addon_services_db.services.sqlserver.helpers.sqlcmd import (
+    from wexample_wex_addon_services_db.services.sqlserver.helper.sqlcmd import (
         build_sqlcmd_command,
     )
 
@@ -14,7 +14,7 @@ def test_build_sqlcmd_command_adds_database_flag() -> None:
 
 
 def test_build_sqlcmd_command_adds_query_with_nocount() -> None:
-    from wexample_wex_addon_services_db.services.sqlserver.helpers.sqlcmd import (
+    from wexample_wex_addon_services_db.services.sqlserver.helper.sqlcmd import (
         build_sqlcmd_command,
     )
 
@@ -27,7 +27,7 @@ def test_build_sqlcmd_command_adds_query_with_nocount() -> None:
 
 
 def test_build_sqlcmd_command_interactive_adds_ti_and_omits_query_flags() -> None:
-    from wexample_wex_addon_services_db.services.sqlserver.helpers.sqlcmd import (
+    from wexample_wex_addon_services_db.services.sqlserver.helper.sqlcmd import (
         build_sqlcmd_command,
     )
 
@@ -41,7 +41,7 @@ def test_build_sqlcmd_command_interactive_adds_ti_and_omits_query_flags() -> Non
 
 
 def test_build_sqlcmd_command_non_interactive_basics() -> None:
-    from wexample_wex_addon_services_db.services.sqlserver.helpers.sqlcmd import (
+    from wexample_wex_addon_services_db.services.sqlserver.helper.sqlcmd import (
         build_sqlcmd_command,
     )
 
@@ -59,7 +59,7 @@ def test_build_sqlcmd_command_non_interactive_basics() -> None:
 
 
 def test_build_sqlcmd_command_quotes_user_with_spaces() -> None:
-    from wexample_wex_addon_services_db.services.sqlserver.helpers.sqlcmd import (
+    from wexample_wex_addon_services_db.services.sqlserver.helper.sqlcmd import (
         build_sqlcmd_command,
     )
 

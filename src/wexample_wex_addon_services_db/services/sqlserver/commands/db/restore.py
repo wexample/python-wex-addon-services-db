@@ -49,7 +49,7 @@ def sqlserver__db__restore(
     file_name: str,
     database: str | None = None,
 ) -> None:
-    from wexample_wex_addon_services_db.services.sqlserver.helpers.sqlcmd import (
+    from wexample_wex_addon_services_db.services.sqlserver.helper.sqlcmd import (
         build_sqlcmd_command,
     )
 

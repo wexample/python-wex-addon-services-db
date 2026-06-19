@@ -37,7 +37,7 @@ def sqlserver__service__ready(
 
     from wexample_app.response.boolean_response import BooleanResponse
 
-    from wexample_wex_addon_services_db.services.sqlserver.helpers.sqlcmd import (
+    from wexample_wex_addon_services_db.services.sqlserver.helper.sqlcmd import (
         build_sqlcmd_command,
     )
 
