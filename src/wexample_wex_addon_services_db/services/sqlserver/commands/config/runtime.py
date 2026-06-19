@@ -31,7 +31,7 @@ def sqlserver__config__runtime(
     service: AppService,
 ) -> None:
     from wexample_config.config_value.nested_config_value import NestedConfigValue
-    from wexample_helpers.helpers.dict import dict_merge
+    from wexample_helpers.helper.dict import dict_merge
 
     workdir = service.app_workdir
     config = workdir.get_config()

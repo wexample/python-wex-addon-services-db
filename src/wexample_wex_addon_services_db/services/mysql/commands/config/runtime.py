@@ -35,7 +35,7 @@ def mysql__config__runtime(
     import os
 
     from wexample_config.config_value.nested_config_value import NestedConfigValue
-    from wexample_helpers.helpers.dict import dict_merge
+    from wexample_helpers.helper.dict import dict_merge
 
     app_workdir = service.app_workdir
     service_name = service.name
