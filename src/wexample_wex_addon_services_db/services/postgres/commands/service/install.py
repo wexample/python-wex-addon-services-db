@@ -30,7 +30,7 @@ def postgres__service__install(
     context: ExecutionContext,
     service: AppService,
 ) -> None:
-    from wexample_helpers.helpers.string import string_random_token
+    from wexample_helpers.helper.string import string_random_token
 
     app_workdir = service.app_workdir
     svc_name = service.name

@@ -30,7 +30,7 @@ def sqlserver__service__install(
     context: ExecutionContext,
     service: AppService,
 ) -> None:
-    from wexample_helpers.helpers.string import string_random_token
+    from wexample_helpers.helper.string import string_random_token
 
     app_workdir = service.app_workdir
     app_name = app_workdir.get_config().search("global.name").get_str()
