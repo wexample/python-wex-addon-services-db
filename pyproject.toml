@@ -4,7 +4,7 @@ build-backend = "pdm.backend"
 
 [project]
 name = "wexample-wex-addon-services-db"
-version = "12.0.0"
+version = "12.0.1"
 description = "Database services (mysql, postgres...) for wex"
 authors = [{name = "weeger", email = "contact@wexample.com"}]
 requires-python = ">=3.10"
