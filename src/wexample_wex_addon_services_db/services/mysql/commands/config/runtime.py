@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from wexample_cli.const.tags import AudienceTag, EffectTag, ScopeTag
 from wexample_cli.decorator.command import command
 from wexample_wex_core.const.globals import COMMAND_TYPE_SERVICE
+from wexample_wex_core.decorator.attach import ATTACH_POSITION_AFTER, attach
 
 from wexample_wex_addon_services_db.const.tags import DomainTag
 
@@ -15,6 +16,13 @@ if TYPE_CHECKING:
 MYSQL_CONF_FILE = "mysql.cnf"
 
 
+# Runs after every app/start so .wex/local/mysql.cnf is (re)generated from
+# config.yml. Without this the file is created empty by the app_service rectify
+# and never filled, so mysqldump/mysql connect as root with no password (error
+# 1045). Position AFTER guarantees the rectify has already created .wex/local/.
+# is_attachment_active() (ServiceCommandResolver) fires it only for apps that
+# actually declare the mysql service.
+@attach(position=ATTACH_POSITION_AFTER, command="app::app/start")
 @command(
     type=COMMAND_TYPE_SERVICE,
     description="Write mysql runtime configuration",
