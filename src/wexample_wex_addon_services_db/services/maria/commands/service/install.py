@@ -33,4 +33,4 @@ def maria__service__install(
     context: ExecutionContext,
     service: AppService,
 ) -> None:
-    return mysql__service__install(context=context, service=service)
+    return mysql__service__install.function(context=context, service=service)
